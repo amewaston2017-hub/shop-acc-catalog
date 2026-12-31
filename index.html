@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Danh Sách Acc Kèm Giá , Ae Vào Lựa</title>
+  <meta name="description" content="Danh mục acc Liên Quân Mobile kèm giá, khung vuông lớn, bấm trực tiếp vào ảnh để phóng to soi skin." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Zalo-style Blue Top Bar -->
+  <header class="zalo-topbar">
+    <div class="topbar-inner">
+      <button type="button" class="topbar-icon-btn" id="backHomeBtn" aria-label="Về đầu trang">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+      <div class="topbar-title">Danh mục sản phẩm</div>
+      <div class="topbar-right">
+        <button type="button" class="topbar-icon-btn" id="toggleSearchBtn" aria-label="Tìm kiếm và lọc">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+        <button type="button" class="topbar-icon-btn" id="toggleAdminBtn" aria-label="Quản lý: Up ảnh & Sửa">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20h9"></path>
+            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible Search/Filter Panel (hidden by default) -->
+    <div class="search-panel" id="searchPanel" hidden>
+      <div class="search-panel-inner">
+        <input type="search" id="searchInput" placeholder="Tìm skin, mã acc (vd: Gojo, Hayate, Nak)..." autocomplete="off" />
+        <select id="typeSelect" aria-label="Loại acc">
+          <option value="all">Tất cả</option>
+          <option value="ban">Bán</option>
+          <option value="thue">Cho thuê</option>
+          <option value="gop">Trả góp</option>
+          <option value="unnamed">Chưa ghi tên</option>
+        </select>
+        <select id="sortSelect" aria-label="Sắp xếp">
+          <option value="default">Mới nhất</option>
+          <option value="price-asc">Giá thấp → cao</option>
+          <option value="price-desc">Giá cao → thấp</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Admin Bar (only visible when edit mode is ON) -->
+    <div class="admin-bar" id="adminBar" hidden>
+      <div class="admin-bar-inner">
+        <span class="admin-status">Đang bật chế độ <strong>Sửa</strong> — bấm vào acc để sửa/xóa</span>
+        <div class="admin-bar-actions">
+          <button type="button" class="ab-btn ab-primary" id="openUploadBtn">+ Up ảnh</button>
+          <button type="button" class="ab-btn" id="openSettingsBtn">Cài đặt</button>
+          <button type="button" class="ab-btn" id="exportDataBtn">Xuất dữ liệu</button>
+          <button type="button" class="ab-btn ab-done" id="exitAdminBtn">Xong</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <h1 class="catalog-heading" id="shopTitle">Danh Sách Acc Kèm Giá , Ae Vào Lựa</h1>
+    <div id="catalogGrid" class="catalog-grid"></div>
+    <div id="emptyState" class="empty-state" hidden>
+      <p>Không tìm thấy acc phù hợp.</p>
+      <button type="button" class="empty-reset" id="resetFiltersBtn">Xem lại tất cả</button>
+    </div>
+  </main>
+
+  <!-- Full-screen Lightbox Viewer -->
+  <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Xem ảnh acc toàn màn hình">
+    <div class="lb-topbar">
+      <button type="button" class="lb-icon-btn" id="lbCloseBtn" aria-label="Đóng">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <span class="lb-counter" id="lbIndex">1 / 79</span>
+      <div class="lb-zoom-group">
+        <button type="button" class="lb-zoom-btn" id="zoomOutBtn" aria-label="Thu nhỏ">−</button>
+        <button type="button" class="lb-zoom-btn lb-zoom-pct" id="zoomResetBtn">100%</button>
+        <button type="button" class="lb-zoom-btn" id="zoomInBtn" aria-label="Phóng to">+</button>
+      </div>
+    </div>
+
+    <div class="lb-stage" id="lbStage">
+      <button type="button" class="lb-nav lb-prev" id="lbPrevBtn" aria-label="Ảnh trước">‹</button>
+      <div class="lb-img-wrap" id="lbImgWrap">
+        <img id="lbImage" src="" alt="" draggable="false" />
+      </div>
+      <button type="button" class="lb-nav lb-next" id="lbNextBtn" aria-label="Ảnh tiếp theo">›</button>
+    </div>
+
+    <div class="lb-sheet">
+      <div class="lb-sheet-main">
+        <div class="lb-title" id="lbTitle"></div>
+        <div class="lb-price" id="lbPrice"></div>
+        <div class="lb-desc" id="lbDesc"></div>
+      </div>
+      <div class="lb-sheet-actions">
+        <a class="lb-btn-primary" id="lbZaloBtn" href="#" target="_blank" rel="noopener noreferrer">Liên hệ Zalo</a>
+        <button type="button" class="lb-btn-outline" id="lbEditBtn">Sửa</button>
+        <button type="button" class="lb-btn-outline" id="copyInfoBtn">Copy</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Upload / Edit Account Modal -->
+  <div id="editModal" class="modal-backdrop" hidden role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2 id="editModalTitle">Up ảnh acc mới</h2>
+        <button type="button" class="modal-close" id="closeEditModalBtn" aria-label="Đóng">×</button>
+      </div>
+      <form id="editForm" class="modal-body">
+        <div class="field">
+          <label class="field-label" id="fileLabel">Chọn ảnh (có thể chọn nhiều ảnh cùng lúc)</label>
+          <input type="file" id="accFileInput" accept="image/*" multiple />
+          <div id="editPreviewWrap" class="edit-preview-wrap" hidden>
+            <img id="editPreviewImg" src="" alt="Xem trước" />
+            <span id="editPreviewCount"></span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="accNameInput">Tên / thông tin acc (có thể để trống sửa sau)</label>
+          <textarea id="accNameInput" rows="2" placeholder="Vd: Tulen Gojo , Hayate Kid , Nak Vệ Thần..."></textarea>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label class="field-label" for="accPriceInput">Giá (để trống = Liên hệ)</label>
+            <input type="text" id="accPriceInput" placeholder="Vd: 3.999.999 hoặc 3999999" />
+          </div>
+          <div class="field">
+            <label class="field-label" for="accTypeInput">Loại</label>
+            <select id="accTypeInput">
+              <option value="ban">Bán</option>
+              <option value="thue">Cho thuê</option>
+              <option value="gop">Trả góp</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-row" id="statusRow" hidden>
+          <div class="field">
+            <label class="field-label" for="accStatusInput">Trạng thái</label>
+            <select id="accStatusInput">
+              <option value="con">Đang bán</option>
+              <option value="daban">Đã bán (ẩn khỏi khách)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="field-label" for="accCodeRead">Mã acc</label>
+            <input type="text" id="accCodeRead" readonly />
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="accDescInput">Mô tả thêm</label>
+          <textarea id="accDescInput" rows="2" placeholder="Hỗ Trợ Thay Thông Tin Chính Chủ&#10;Trả Góp Từ 50% vào acc"></textarea>
+        </div>
+
+        <div class="modal-foot">
+          <button type="button" class="btn-danger" id="deleteAccBtn" hidden>Xóa acc</button>
+          <button type="button" class="btn-cancel" id="cancelEditBtn">Hủy</button>
+          <button type="submit" class="btn-save" id="saveEditBtn">Lưu</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settingsModal" class="modal-backdrop" hidden role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2>Cài đặt shop</h2>
+        <button type="button" class="modal-close" id="closeSettingsBtn" aria-label="Đóng">×</button>
+      </div>
+      <form id="settingsForm" class="modal-body">
+        <div class="field">
+          <label class="field-label" for="cfgTitleInput">Tiêu đề đầu trang</label>
+          <input type="text" id="cfgTitleInput" />
+        </div>
+        <div class="field">
+          <label class="field-label" for="cfgPhoneInput">Số điện thoại Zalo (vd: 0912345678)</label>
+          <input type="tel" id="cfgPhoneInput" placeholder="Để trống nếu dùng link mặc định" />
+        </div>
+        <div class="field">
+          <label class="field-label">Sao lưu / Khôi phục</label>
+          <div class="field-row">
+            <button type="button" class="btn-cancel" id="importJsonBtn">Nhập file JSON</button>
+            <button type="button" class="btn-danger" id="resetDefaultDataBtn">Khôi phục gốc</button>
+          </div>
+          <input type="file" id="importJsonInput" accept="application/json" hidden />
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn-cancel" id="cancelSettingsBtn">Đóng</button>
+          <button type="submit" class="btn-save">Lưu cài đặt</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

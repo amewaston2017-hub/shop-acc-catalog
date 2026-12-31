@@ -1,0 +1,10 @@
+# Khong push file goc nang & file tam len GitHub Pages
+assets/drive/
+assets/sample/
+assets/acc/*
+!assets/acc/acc-10.jpg
+!assets/acc/acc-12.jpg
+sample_raw.json
+zalo_all_raw.json
+.DS_Store
+Thumbs.db
