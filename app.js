@@ -143,8 +143,10 @@
     let list = allAccounts.filter((a) => {
       // Hide sold accounts from buyers; show them faded in admin mode
       if (!state.admin && a.status === "daban") return false;
-      if (state.type === "unnamed") {
-        if ((a.name || "").trim() !== "") return false;
+      if (state.type === "needfix") {
+        if (!a.needFix && !/^sửa\b/i.test((a.name || "").trim())) return false;
+      } else if (state.type === "unnamed") {
+        if ((a.name || "").trim() !== "" && (a.name || "").trim().toUpperCase() !== "SỬA") return false;
       } else if (state.type !== "all" && a.type !== state.type) {
         return false;
       }
