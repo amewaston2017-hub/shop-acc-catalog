@@ -1,5 +1,5 @@
 /**
- * Cấu hình chung của shop & dữ liệu 96 acc (26 acc đánh dấu SỬA, 70 acc HD OK).
+ * Cấu hình chung của shop & dữ liệu 96 acc (kèm ảnh thumb 720px load siêu nhanh + ảnh HD 2000px trong Lightbox).
  */
 window.SHOP_CONFIG = {
   "title": "Danh Sách Acc Kèm Giá , Ae Vào Lựa",
@@ -7,7 +7,9 @@ window.SHOP_CONFIG = {
   "sellerName": "Trần Đức",
   "zaloPhone": "",
   "zaloUrl": "https://catalog.zalo.me/?cid=CjN9IZQMd0avihWZDe7ZUZkni2u-XUHcHhRNCpVmuM9SnCv7DVEKQm",
-  "defaultNote": "Hỗ Trợ Thay Thông Tin Chính Chủ\nTrả Góp Từ 50% vào acc"
+  "defaultNote": "Hỗ Trợ Thay Thông Tin Chính Chủ\nTrả Góp Từ 50% vào acc",
+  "brandName": "ShopDuc37",
+  "adminPinHash": "d11166efbc6e055a591d985ea445f5f1aec05b336446ba2fed83b1a08ebd4e43"
 };
 
 window.ACCOUNTS = [
@@ -26,7 +28,8 @@ window.ACCOUNTS = [
     "description": "[SỬA: Ảnh gửi qua chat (bị nén ≤1024px) • Độ phân giải thấp (892×1024)]\nHỗ Trợ Thay Thông Tin Chính Chủ\nTrả Góp Từ 50% vào acc",
     "source": "upload",
     "needFix": true,
-    "fixReason": "Ảnh gửi qua chat (bị nén ≤1024px) • Độ phân giải thấp (892×1024)"
+    "fixReason": "Ảnh gửi qua chat (bị nén ≤1024px) • Độ phân giải thấp (892×1024)",
+    "thumb": "assets/thumb/td001.webp"
   },
   {
     "id": 3380197,
@@ -43,7 +46,8 @@ window.ACCOUNTS = [
     "description": "[SỬA: Ảnh gửi qua chat (bị nén ≤1024px) • Độ phân giải thấp (731×1024)]\nHỗ Trợ Thay Thông Tin Chính Chủ\nTrả Góp Từ 50% vào acc",
     "source": "upload",
     "needFix": true,
-    "fixReason": "Ảnh gửi qua chat (bị nén ≤1024px) • Độ phân giải thấp (731×1024)"
+    "fixReason": "Ảnh gửi qua chat (bị nén ≤1024px) • Độ phân giải thấp (731×1024)",
+    "thumb": "assets/thumb/td002.webp"
   },
   {
     "id": 3372645,
@@ -59,7 +63,8 @@ window.ACCOUNTS = [
     ],
     "description": "Hỗ Trợ Thay Thông Tin Chính Chủ\nTrả Góp Từ 50% vào acc",
     "source": "drive",
-    "driveFile": "IMG_2484.WEBP"
+    "driveFile": "IMG_2484.WEBP",
+    "thumb": "assets/thumb/td003.webp"
   },
   {
     "id": 3372644,
@@ -75,7 +80,8 @@ window.ACCOUNTS = [
     ],
     "description": "Hỗ Trợ Thay Thông Tin Chính Chủ\nTrả Góp Từ 50% vào acc",
     "source": "drive",
-    "driveFile": "IMG_2420.JPG"
+    "driveFile": "IMG_2420.JPG",
+    "thumb": "assets/thumb/td004.webp"
   },
   {
     "id": 3372643,
@@ -91,7 +97,8 @@ window.ACCOUNTS = [
     ],
     "description": "Hỗ Trợ Thay Thông Tin Chính Chủ\nTrả Góp Từ 50% vào acc",
     "source": "drive",
-    "driveFile": "IMG_2419.WEBP"
+    "driveFile": "IMG_2419.WEBP",
+    "thumb": "assets/thumb/td005.webp"
   },
   {
     "id": 3372642,
@@ -107,7 +114,8 @@ window.ACCOUNTS = [
     ],
     "description": "Hỗ Trợ Thay Thông Tin Chính Chủ\nTrả Góp Từ 50% vào acc",
     "source": "drive",
-    "driveFile": "IMG_2418.WEBP"
+    "driveFile": "IMG_2418.WEBP",
+    "thumb": "assets/thumb/td006.webp"
   },
   {
     "id": 3372641,
@@ -123,7 +131,8 @@ window.ACCOUNTS = [
     ],
     "description": "Hỗ Trợ Thay Thông Tin Chính Chủ\nTrả Góp Từ 50% vào acc",
     "source": "drive",
-    "driveFile": "IMG_2376.WEBP"
+    "driveFile": "IMG_2376.WEBP",
+    "thumb": "assets/thumb/td007.webp"
   },
   {
     "id": 3367976,
@@ -139,7 +148,8 @@ window.ACCOUNTS = [
     ],
     "description": "Hỗ Trợ Thay Thông Tin Chính Chủ\nTrả Góp Từ 50% vào acc",
     "source": "drive",
-    "driveFile": "IMG_1989.WEBP"
+    "driveFile": "IMG_1989.WEBP",
+    "thumb": "assets/thumb/td008.webp"
   },
   {
     "id": 3367975,
@@ -155,7 +165,8 @@ window.ACCOUNTS = [
     ],
     "description": "Hỗ Trợ Thay Thông Tin Chính Chủ\nTrả Góp Từ 50% vào acc",
     "source": "drive",
-    "driveFile": "IMG_2048.WEBP"
+    "driveFile": "IMG_2048.WEBP",
+    "thumb": "assets/thumb/td009.webp"
   },
   {
     "id": 3367973,
@@ -172,7 +183,8 @@ window.ACCOUNTS = [
     "description": "[SỬA: Ảnh Zalo (chưa có Drive) • Độ phân giải thấp (911×1280)]\nHỗ Trợ Thay Thông Tin Chính Chủ\nTrả Góp Từ 50% vào acc",
     "source": "zalo",
     "needFix": true,
-    "fixReason": "Ảnh Zalo (chưa có Drive) • Độ phân giải thấp (911×1280)"
+    "fixReason": "Ảnh Zalo (chưa có Drive) • Độ phân giải thấp (911×1280)",
+    "thumb": "assets/thumb/td010.webp"
   },
   {
     "id": 3367970,
@@ -188,7 +200,8 @@ window.ACCOUNTS = [
     ],
     "description": "Hỗ Trợ Thay Thông Tin Chính Chủ\nTrả Góp Từ 50% vào acc",
     "source": "drive",
-    "driveFile": "IMG_2195.WEBP"
+    "driveFile": "IMG_2195.WEBP",
+    "thumb": "assets/thumb/td011.webp"
   },
   {
     "id": 3367969,
@@ -205,7 +218,8 @@ window.ACCOUNTS = [
     "description": "[SỬA: Ảnh Zalo (chưa có Drive) • Độ phân giải thấp (934×1280)]\nHỗ Trợ Thay Thông Tin Chính Chủ\nTrả Góp Từ 50% vào acc",
     "source": "zalo",
     "needFix": true,
-    "fixReason": "Ảnh Zalo (chưa có Drive) • Độ phân giải thấp (934×1280)"
+    "fixReason": "Ảnh Zalo (chưa có Drive) • Độ phân giải thấp (934×1280)",
+    "thumb": "assets/thumb/td012.webp"
   },
   {
     "id": 3367968,
@@ -221,7 +235,8 @@ window.ACCOUNTS = [
     ],
     "description": "Hỗ Trợ Thay Thông Tin Chính Chủ\nTrả Góp Từ 50% vào acc",
     "source": "drive",
-    "driveFile": "IMG_2222.WEBP"
+    "driveFile": "IMG_2222.WEBP",
+    "thumb": "assets/thumb/td013.webp"
   },
   {
     "id": 3367966,
@@ -237,7 +252,8 @@ window.ACCOUNTS = [
     ],
     "description": "Hỗ Trợ Thay Thông Tin Chính Chủ\nTrả Góp Từ 50% vào acc",
     "source": "drive",
-    "driveFile": "IMG_2223.WEBP"
+    "driveFile": "IMG_2223.WEBP",
+    "thumb": "assets/thumb/td014.webp"
   },
   {
     "id": 3367965,
@@ -253,7 +269,8 @@ window.ACCOUNTS = [
     ],
     "description": "Hỗ Trợ Thay Thông Tin Chính Chủ\nTrả Góp Từ 40% -> 50% vào acc",
     "source": "drive",
-    "driveFile": "IMG_2228.JPG"
+    "driveFile": "IMG_2228.JPG",
+    "thumb": "assets/thumb/td015.webp"
   },
   {
     "id": 3367964,
@@ -270,7 +287,8 @@ window.ACCOUNTS = [
     "description": "[SỬA: Ảnh gửi qua chat (bị nén ≤1024px) • Độ phân giải thấp (708×1024)]\nHỗ Trợ Thay Thông Tin Chính Chủ\nTrả Góp Từ 50% vào acc",
     "source": "upload",
     "needFix": true,
-    "fixReason": "Ảnh gửi qua chat (bị nén ≤1024px) • Độ phân giải thấp (708×1024)"
+    "fixReason": "Ảnh gửi qua chat (bị nén ≤1024px) • Độ phân giải thấp (708×1024)",
+    "thumb": "assets/thumb/td016.webp"
   },
   {
     "id": 3362452,
@@ -286,7 +304,8 @@ window.ACCOUNTS = [
     ],
     "description": "Hỗ Trợ Thay Thông Tin Chính Chủ\nTrả Góp Từ 50% vào acc",
     "source": "drive",
-    "driveFile": "IMG_1817.WEBP"
+    "driveFile": "IMG_1817.WEBP",
+    "thumb": "assets/thumb/td017.webp"
   },
   {
     "id": 3362451,
@@ -302,7 +321,8 @@ window.ACCOUNTS = [
     ],
     "description": "Hỗ Trợ Thay Thông Tin Chính Chủ\nTrả Góp Từ 50% vào acc",
     "source": "drive",
-    "driveFile": "IMG_1856.WEBP"
+    "driveFile": "IMG_1856.WEBP",
+    "thumb": "assets/thumb/td018.webp"
   },
   {
     "id": 3361880,
@@ -318,7 +338,8 @@ window.ACCOUNTS = [
     ],
     "description": "Hỗ Trợ Trả Trước 50% Vào Acc\nHỗ Trợ Thay Thông Tin Chính Chủ",
     "source": "drive",
-    "driveFile": "IMG_1776.WEBP"
+    "driveFile": "IMG_1776.WEBP",
+    "thumb": "assets/thumb/td019.webp"
   },
   {
     "id": 3361875,
@@ -336,7 +357,8 @@ window.ACCOUNTS = [
     "source": "drive",
     "driveFile": "IMG_1747.WEBP",
     "needFix": true,
-    "fixReason": "Thiếu giá"
+    "fixReason": "Thiếu giá",
+    "thumb": "assets/thumb/td020.webp"
   },
   {
     "id": 3361873,
@@ -352,7 +374,8 @@ window.ACCOUNTS = [
     ],
     "description": "Hỗ Trợ Trả Trước 50% Vào Acc\nHỗ Trợ Thay Thông Tin Chính Chủ",
     "source": "drive",
-    "driveFile": "IMG_1748.WEBP"
+    "driveFile": "IMG_1748.WEBP",
+    "thumb": "assets/thumb/td021.webp"
   },
   {
     "id": 3353892,
@@ -368,7 +391,8 @@ window.ACCOUNTS = [
     ],
     "description": "Hỗ Trợ Thay Thông Tin Chính Chủ\nTrả Góp Từ 50% log acc",
     "source": "drive",
-    "driveFile": "IMG_1520.WEBP"
+    "driveFile": "IMG_1520.WEBP",
+    "thumb": "assets/thumb/td022.webp"
   },
   {
     "id": 3353890,
@@ -384,7 +408,8 @@ window.ACCOUNTS = [
     ],
     "description": "Hỗ Trợ Thay Thông Tin Chính Chủ\nTrả Góp Từ 50%",
     "source": "drive",
-    "driveFile": "IMG_1542.WEBP"
+    "driveFile": "IMG_1542.WEBP",
+    "thumb": "assets/thumb/td023.webp"
   },
   {
     "id": 3353277,
@@ -400,7 +425,8 @@ window.ACCOUNTS = [
     ],
     "description": "Hỗ Trợ Thay Thông Tin Chính Chủ \nTrả Góp 40% -> 50% log acc chơi",
     "source": "drive",
-    "driveFile": "IMG_1476.WEBP"
+    "driveFile": "IMG_1476.WEBP",
+    "thumb": "assets/thumb/td024.webp"
   },
   {
     "id": 3353276,
@@ -416,7 +442,8 @@ window.ACCOUNTS = [
     ],
     "description": "Hỗ Trợ Thay Thông Tin Chính Chủ \nTrả Góp 40% -> 50% log acc chơi",
     "source": "drive",
-    "driveFile": "IMG_1423.WEBP"
+    "driveFile": "IMG_1423.WEBP",
+    "thumb": "assets/thumb/td025.webp"
   },
   {
     "id": 3353275,
@@ -432,7 +459,8 @@ window.ACCOUNTS = [
     ],
     "description": "Hỗ Trợ Thay Thông Tin Chính Chủ \nTrả Góp 40% -> 50% log acc chơi",
     "source": "drive",
-    "driveFile": "IMG_1422.WEBP"
+    "driveFile": "IMG_1422.WEBP",
+    "thumb": "assets/thumb/td026.webp"
   },
   {
     "id": 3353274,
@@ -448,7 +476,8 @@ window.ACCOUNTS = [
     ],
     "description": "Hỗ Trợ Thay Thông Tin Chính Chủ \nTrả Góp 40% -> 50% log acc chơi",
     "source": "drive",
-    "driveFile": "IMG_1255.WEBP"
+    "driveFile": "IMG_1255.WEBP",
+    "thumb": "assets/thumb/td027.webp"
   },
   {
     "id": 3353273,
@@ -464,7 +493,8 @@ window.ACCOUNTS = [
     ],
     "description": "Hỗ Trợ Thay Thông Tin Chính Chủ\nTrả Góp Từ 50% vào acc",
     "source": "drive",
-    "driveFile": "IMG_1254.WEBP"
+    "driveFile": "IMG_1254.WEBP",
+    "thumb": "assets/thumb/td028.webp"
   },
   {
     "id": 3348841,
@@ -480,7 +510,8 @@ window.ACCOUNTS = [
     ],
     "description": "Hỗ Trợ Thay Thông Tin Chính Chủ \nTrả Góp 40% -> 50% log acc chơi",
     "source": "drive",
-    "driveFile": "IMG_6664.WEBP"
+    "driveFile": "IMG_6664.WEBP",
+    "thumb": "assets/thumb/td029.webp"
   },
   {
     "id": 3343867,
@@ -496,7 +527,8 @@ window.ACCOUNTS = [
     ],
     "description": "Hỗ Trợ Thay Thông Tin Chính Chủ\nTrả Góp 40% -> 50% log acc",
     "source": "drive",
-    "driveFile": "IMG_0479.WEBP"
+    "driveFile": "IMG_0479.WEBP",
+    "thumb": "assets/thumb/td030.webp"
   },
   {
     "id": 3343866,
@@ -512,7 +544,8 @@ window.ACCOUNTS = [
     ],
     "description": "Hỗ Trợ Thay Thông Tin Chính Chủ\nTrả Góp 40% -> 50% log acc",
     "source": "drive",
-    "driveFile": "IMG_0522.WEBP"
+    "driveFile": "IMG_0522.WEBP",
+    "thumb": "assets/thumb/td031.webp"
   },
   {
     "id": 3338066,
@@ -528,7 +561,8 @@ window.ACCOUNTS = [
     ],
     "description": "Hỗ Trợ Thay Thông Tin Chính Chủ\nTrả Góp Từ 50% Vào Acc Chơi 😋",
     "source": "drive",
-    "driveFile": "IMG_0262.WEBP"
+    "driveFile": "IMG_0262.WEBP",
+    "thumb": "assets/thumb/td032.webp"
   },
   {
     "id": 3338065,
@@ -544,7 +578,8 @@ window.ACCOUNTS = [
     ],
     "description": "Hỗ Trợ Thay Thông Tin Chính Chủ\nTrả Góp Từ 50% Vào Acc Chơi 😋",
     "source": "drive",
-    "driveFile": "IMG_0163.JPG"
+    "driveFile": "IMG_0163.JPG",
+    "thumb": "assets/thumb/td033.webp"
   },
   {
     "id": 3338063,
@@ -560,7 +595,8 @@ window.ACCOUNTS = [
     ],
     "description": "Hỗ Trợ Thay Thông Tin Chính Chủ\nTrả Góp Từ 50% Vào Acc Chơi 😋",
     "source": "drive",
-    "driveFile": "IMG_0162.JPG"
+    "driveFile": "IMG_0162.JPG",
+    "thumb": "assets/thumb/td034.webp"
   },
   {
     "id": 3333239,
@@ -576,7 +612,8 @@ window.ACCOUNTS = [
     ],
     "description": "Hỗ Trợ Thay Thông Tin Chính Chủ\nTrả Góp Từ 50% Vào Acc Chơi 😋",
     "source": "drive",
-    "driveFile": "IMG_0090.WEBP"
+    "driveFile": "IMG_0090.WEBP",
+    "thumb": "assets/thumb/td035.webp"
   },
   {
     "id": 3328969,
@@ -592,7 +629,8 @@ window.ACCOUNTS = [
     ],
     "description": "Hỗ Trợ Thay Thông Tin Chính Chủ\nTrả Góp Từ 50% Vào Acc Chơi 😋",
     "source": "drive",
-    "driveFile": "IMG_9748.WEBP"
+    "driveFile": "IMG_9748.WEBP",
+    "thumb": "assets/thumb/td036.webp"
   },
   {
     "id": 3328966,
@@ -608,7 +646,8 @@ window.ACCOUNTS = [
     ],
     "description": "Hỗ Trợ Thay Thông Tin Chính Chủ\nTrả Góp Từ 50% Vào Acc Chơi 😋",
     "source": "drive",
-    "driveFile": "IMG_9880.WEBP"
+    "driveFile": "IMG_9880.WEBP",
+    "thumb": "assets/thumb/td037.webp"
   },
   {
     "id": 3328964,
@@ -624,7 +663,8 @@ window.ACCOUNTS = [
     ],
     "description": "Hỗ Trợ Thay Thông Tin Chính Chủ\nTrả Góp Từ 50% Vào Acc Chơi 😋",
     "source": "drive",
-    "driveFile": "IMG_9944.WEBP"
+    "driveFile": "IMG_9944.WEBP",
+    "thumb": "assets/thumb/td038.webp"
   },
   {
     "id": 3328962,
@@ -640,7 +680,8 @@ window.ACCOUNTS = [
     ],
     "description": "Hỗ Trợ Thay Thông Tin Chính Chủ\nTrả Góp Từ 50% Vào Acc Chơi 😋",
     "source": "drive",
-    "driveFile": "E9FE9CBF-DA32-4468-8B08-CC6801AB0DF7.jpeg"
+    "driveFile": "E9FE9CBF-DA32-4468-8B08-CC6801AB0DF7.jpeg",
+    "thumb": "assets/thumb/td039.webp"
   },
   {
     "id": 3323285,
@@ -656,7 +697,8 @@ window.ACCOUNTS = [
     ],
     "description": "Hỗ Trợ Thay Thông Tin Chính Chủ\nTrả Trước 40% -> 50% vào ac",
     "source": "drive",
-    "driveFile": "IMG_9505.WEBP"
+    "driveFile": "IMG_9505.WEBP",
+    "thumb": "assets/thumb/td040.webp"
   },
   {
     "id": 3323282,
@@ -672,7 +714,8 @@ window.ACCOUNTS = [
     ],
     "description": "Hỗ Trợ Thay Thông Tin Chính Chủ\nTrả Trước 40% -> 50% vào ac",
     "source": "drive",
-    "driveFile": "40B3D495-EDAA-4788-ADCB-CF8C2F69B1C9.jpeg"
+    "driveFile": "40B3D495-EDAA-4788-ADCB-CF8C2F69B1C9.jpeg",
+    "thumb": "assets/thumb/td041.webp"
   },
   {
     "id": 3322718,
@@ -688,7 +731,8 @@ window.ACCOUNTS = [
     ],
     "description": "Hỗ Trợ Thay Thông Tin Chính Chủ\nTrả Góp 40% -> 50% vào acc",
     "source": "drive",
-    "driveFile": "IMG_7717.WEBP"
+    "driveFile": "IMG_7717.WEBP",
+    "thumb": "assets/thumb/td042.webp"
   },
   {
     "id": 3319039,
@@ -704,7 +748,8 @@ window.ACCOUNTS = [
     ],
     "description": "Hỗ Trợ Thay Thông Tin Chính Chủ\nTrả Góp 40% -> 50% vào acc",
     "source": "drive",
-    "driveFile": "IMG_3842.WEBP"
+    "driveFile": "IMG_3842.WEBP",
+    "thumb": "assets/thumb/td043.webp"
   },
   {
     "id": 3319037,
@@ -720,7 +765,8 @@ window.ACCOUNTS = [
     ],
     "description": "Hỗ Trợ Thay Thông Tin Chính Chủ\nTrả Góp 40% -> 50% vào acc",
     "source": "drive",
-    "driveFile": "IMG_9150.WEBP"
+    "driveFile": "IMG_9150.WEBP",
+    "thumb": "assets/thumb/td044.webp"
   },
   {
     "id": 3319036,
@@ -736,7 +782,8 @@ window.ACCOUNTS = [
     ],
     "description": "Hỗ Trợ Thay Thông Tin Chính Chủ\nTrả Góp 40% -> 50% vào acc",
     "source": "drive",
-    "driveFile": "IMG_9189.WEBP"
+    "driveFile": "IMG_9189.WEBP",
+    "thumb": "assets/thumb/td045.webp"
   },
   {
     "id": 3310490,
@@ -752,7 +799,8 @@ window.ACCOUNTS = [
     ],
     "description": "Hỗ Trợ Thay Thông Tin Chính Chủ\nTrả Góp 40% Vào Acc Chơi",
     "source": "drive",
-    "driveFile": "BD07F762-6927-48EC-BA82-9281A573C824.jpeg"
+    "driveFile": "BD07F762-6927-48EC-BA82-9281A573C824.jpeg",
+    "thumb": "assets/thumb/td046.webp"
   },
   {
     "id": 3310485,
@@ -768,7 +816,8 @@ window.ACCOUNTS = [
     ],
     "description": "Hỗ Trợ Thay Thông Tin Chính Chủ\nTrả Góp 40% Vào Acc Chơi",
     "source": "drive",
-    "driveFile": "IMG_8366.WEBP"
+    "driveFile": "IMG_8366.WEBP",
+    "thumb": "assets/thumb/td047.webp"
   },
   {
     "id": 3294512,
@@ -784,7 +833,8 @@ window.ACCOUNTS = [
     ],
     "description": "Hỗ Trợ Trả Thay Thông Tin Chính Chủ\nTrả Góp Từ 40% -> 50% vào Acc",
     "source": "drive",
-    "driveFile": "IMG_8018.WEBP"
+    "driveFile": "IMG_8018.WEBP",
+    "thumb": "assets/thumb/td048.webp"
   },
   {
     "id": 3294511,
@@ -800,7 +850,8 @@ window.ACCOUNTS = [
     ],
     "description": "Hỗ Trợ Trả Thay Thông Tin Chính Chủ\nTrả Góp Từ 40% -> 50% vào Acc",
     "source": "drive",
-    "driveFile": "IMG_8091.WEBP"
+    "driveFile": "IMG_8091.WEBP",
+    "thumb": "assets/thumb/td049.webp"
   },
   {
     "id": 3289675,
@@ -816,7 +867,8 @@ window.ACCOUNTS = [
     ],
     "description": "Hỗ Trợ Thay Thông Tin Chính Chủ\nTrả Góp Từ 50% Vào Acc Chơi 😋",
     "source": "drive",
-    "driveFile": "IMG_7718.WEBP"
+    "driveFile": "IMG_7718.WEBP",
+    "thumb": "assets/thumb/td050.webp"
   },
   {
     "id": 3279886,
@@ -832,7 +884,8 @@ window.ACCOUNTS = [
     ],
     "description": "Hỗ Trợ Thay Thông Tin Chính Chủ\nTrả Góp Từ 40% -> 50% log acc chơi",
     "source": "drive",
-    "driveFile": "IMG_7183.WEBP"
+    "driveFile": "IMG_7183.WEBP",
+    "thumb": "assets/thumb/td051.webp"
   },
   {
     "id": 3275763,
@@ -848,7 +901,8 @@ window.ACCOUNTS = [
     ],
     "description": "Hỗ Trợ Thay Thông Tin Chính Chủ \nTrả Góp 40% -> 50%",
     "source": "drive",
-    "driveFile": "IMG_6923.WEBP"
+    "driveFile": "IMG_6923.WEBP",
+    "thumb": "assets/thumb/td052.webp"
   },
   {
     "id": 3274141,
@@ -864,7 +918,8 @@ window.ACCOUNTS = [
     ],
     "description": "Hỗ Trợ Thay Thông Tin Chính Chủ\nTrả Góp 40% -> 50%",
     "source": "drive",
-    "driveFile": "IMG_7749.WEBP"
+    "driveFile": "IMG_7749.WEBP",
+    "thumb": "assets/thumb/td053.webp"
   },
   {
     "id": 3270768,
@@ -880,7 +935,8 @@ window.ACCOUNTS = [
     ],
     "description": "Hỗ Trợ Thay Thông Tin Chính Chủ\nTrả Góp 40% -> 50% log ac",
     "source": "drive",
-    "driveFile": "DF51749A-72FF-43ED-B65C-17ECBAF803F7.jpeg"
+    "driveFile": "DF51749A-72FF-43ED-B65C-17ECBAF803F7.jpeg",
+    "thumb": "assets/thumb/td054.webp"
   },
   {
     "id": 3268985,
@@ -896,7 +952,8 @@ window.ACCOUNTS = [
     ],
     "description": "Hỗ Trợ Trả Góp từ 40% -> 50% Vào Ac\nHỗ Trợ Thay Thông Tin Chính Chủ",
     "source": "drive",
-    "driveFile": "IMG_6013.WEBP"
+    "driveFile": "IMG_6013.WEBP",
+    "thumb": "assets/thumb/td055.webp"
   },
   {
     "id": 3268984,
@@ -912,7 +969,8 @@ window.ACCOUNTS = [
     ],
     "description": "Hỗ Trợ Trả Góp từ 40% -> 50% Vào Ac\nHỗ Trợ Thay Thông Tin Chính Chủ",
     "source": "drive",
-    "driveFile": "IMG_6418.WEBP"
+    "driveFile": "IMG_6418.WEBP",
+    "thumb": "assets/thumb/td056.webp"
   },
   {
     "id": 3264673,
@@ -928,7 +986,8 @@ window.ACCOUNTS = [
     ],
     "description": "Hỗ Trợ Trả Góp 40% -> 50% Vào Acc\nThay Full Thông Tin Chính Chủ",
     "source": "drive",
-    "driveFile": "IMG_5989.WEBP"
+    "driveFile": "IMG_5989.WEBP",
+    "thumb": "assets/thumb/td057.webp"
   },
   {
     "id": 3264559,
@@ -944,7 +1003,8 @@ window.ACCOUNTS = [
     ],
     "description": "Hỗ Trợ Trả Góp 40% -> 50% Vào Acc\nHỗ Trợ Thay Thông Tin Chính Chủ",
     "source": "drive",
-    "driveFile": "IMG_6063.WEBP"
+    "driveFile": "IMG_6063.WEBP",
+    "thumb": "assets/thumb/td058.webp"
   },
   {
     "id": 3263871,
@@ -960,7 +1020,8 @@ window.ACCOUNTS = [
     ],
     "description": "Hỗ Trợ Thay Thông Tin Chính Chủ\nTrả góp 40% -> 50% vào acc chơi",
     "source": "drive",
-    "driveFile": "CC5EE761-960C-40FF-923E-0B9305447D7F.jpeg"
+    "driveFile": "CC5EE761-960C-40FF-923E-0B9305447D7F.jpeg",
+    "thumb": "assets/thumb/td059.webp"
   },
   {
     "id": 3259207,
@@ -976,7 +1037,8 @@ window.ACCOUNTS = [
     ],
     "description": "Hỗ Trợ Thay Thông Tin Chính Chủ\nTrả Góp 40% - > 50% Log Ac",
     "source": "drive",
-    "driveFile": "IMG_4998.WEBP"
+    "driveFile": "IMG_4998.WEBP",
+    "thumb": "assets/thumb/td060.webp"
   },
   {
     "id": 3259191,
@@ -992,7 +1054,8 @@ window.ACCOUNTS = [
     ],
     "description": "Thông Tin - TTT KLK",
     "source": "drive",
-    "driveFile": "IMG_5159.WEBP"
+    "driveFile": "IMG_5159.WEBP",
+    "thumb": "assets/thumb/td061.webp"
   },
   {
     "id": 3254991,
@@ -1008,7 +1071,8 @@ window.ACCOUNTS = [
     ],
     "description": "Hỗ Trợ Thay Thông Tin Chính Chủ\nTrả Góp Từ 50% vào acc",
     "source": "drive",
-    "driveFile": "IMG_0162.JPG"
+    "driveFile": "IMG_0162.JPG",
+    "thumb": "assets/thumb/td062.webp"
   },
   {
     "id": 3254990,
@@ -1024,7 +1088,8 @@ window.ACCOUNTS = [
     ],
     "description": "Hỗ Trợ Thay Thông Tin Chính Chủ\nTrả Góp Từ 50% vào acc",
     "source": "drive",
-    "driveFile": "IMG_9473.WEBP"
+    "driveFile": "IMG_9473.WEBP",
+    "thumb": "assets/thumb/td063.webp"
   },
   {
     "id": 3243671,
@@ -1041,7 +1106,8 @@ window.ACCOUNTS = [
     "description": "[SỬA: Ảnh gửi qua chat (bị nén ≤1024px) • Độ phân giải thấp (865×1024)]\nHỗ Trợ Thay Thông Tin Chính Chủ\nTrả Góp 40% - > 50% vào acc chơi",
     "source": "upload",
     "needFix": true,
-    "fixReason": "Ảnh gửi qua chat (bị nén ≤1024px) • Độ phân giải thấp (865×1024)"
+    "fixReason": "Ảnh gửi qua chat (bị nén ≤1024px) • Độ phân giải thấp (865×1024)",
+    "thumb": "assets/thumb/td064.webp"
   },
   {
     "id": 3243464,
@@ -1057,7 +1123,8 @@ window.ACCOUNTS = [
     ],
     "description": "Hỗ Trợ Thay Thông Tin Chính Chủ\nTrả Góp Từ 40% - > 50% Vào Acc Chơi",
     "source": "drive",
-    "driveFile": "IMG_2026.WEBP"
+    "driveFile": "IMG_2026.WEBP",
+    "thumb": "assets/thumb/td065.webp"
   },
   {
     "id": 3238852,
@@ -1073,7 +1140,8 @@ window.ACCOUNTS = [
     ],
     "description": "Hỗ Trợ Thay Thông Tin Chính Chủ\nTrả Góp 50% vào acc chơi",
     "source": "drive",
-    "driveFile": "IMG_3343.WEBP"
+    "driveFile": "IMG_3343.WEBP",
+    "thumb": "assets/thumb/td066.webp"
   },
   {
     "id": 3229628,
@@ -1089,7 +1157,8 @@ window.ACCOUNTS = [
     ],
     "description": "Hỗ Trợ Thay Thông Tin Chính Chủ\nBảo Hành Dài Cho Ae Yên Tâm Chơi\nHỗ Trợ Trả Góp 40% - > 50% Log Acc",
     "source": "drive",
-    "driveFile": "IMG_6845.WEBP"
+    "driveFile": "IMG_6845.WEBP",
+    "thumb": "assets/thumb/td067.webp"
   },
   {
     "id": 3229603,
@@ -1105,7 +1174,8 @@ window.ACCOUNTS = [
     ],
     "description": "Hỗ Trợ Thay Thông Tin Chính Chủ\nBảo Hành Dài Cho Ae Yên Tâm Chơi\nHỗ Trợ Trả Góp 40% - > 50% Log Acc",
     "source": "drive",
-    "driveFile": "IMG_2323.WEBP"
+    "driveFile": "IMG_2323.WEBP",
+    "thumb": "assets/thumb/td068.webp"
   },
   {
     "id": 3228458,
@@ -1121,7 +1191,8 @@ window.ACCOUNTS = [
     ],
     "description": "Hỗ Trợ Thay Thông Tin Qua Chính Chủ \nHỗ Trợ Trả Góp 40% -> 50% - Giao Lưu Bù Trừ",
     "source": "drive",
-    "driveFile": "IMG_5420.WEBP"
+    "driveFile": "IMG_5420.WEBP",
+    "thumb": "assets/thumb/td069.webp"
   },
   {
     "id": 3228456,
@@ -1137,7 +1208,8 @@ window.ACCOUNTS = [
     ],
     "description": "Hỗ Trợ Thay Thông Tin Qua Chính Chủ \nHỗ Trợ Trả Góp 40% -> 50% - Giao Lưu Bù Trừ",
     "source": "drive",
-    "driveFile": "IMG_5800.JPG"
+    "driveFile": "IMG_5800.JPG",
+    "thumb": "assets/thumb/td070.webp"
   },
   {
     "id": 3228455,
@@ -1153,7 +1225,8 @@ window.ACCOUNTS = [
     ],
     "description": "Hỗ Trợ Thay Thông Tin Qua Chính Chủ \nHỗ Trợ Trả Góp 40% -> 50% - Giao Lưu Bù Trừ",
     "source": "drive",
-    "driveFile": "C967D597-C31E-4784-9EA7-96A21339879D.jpeg"
+    "driveFile": "C967D597-C31E-4784-9EA7-96A21339879D.jpeg",
+    "thumb": "assets/thumb/td071.webp"
   },
   {
     "id": 3228454,
@@ -1169,7 +1242,8 @@ window.ACCOUNTS = [
     ],
     "description": "Hỗ Trợ Thay Thông Tin Qua Chính Chủ \nHỗ Trợ Trả Góp 40% -> 50% - Giao Lưu Bù Trừ",
     "source": "drive",
-    "driveFile": "IMG_6040.WEBP"
+    "driveFile": "IMG_6040.WEBP",
+    "thumb": "assets/thumb/td072.webp"
   },
   {
     "id": 3228448,
@@ -1185,7 +1259,8 @@ window.ACCOUNTS = [
     ],
     "description": "Hỗ Trợ Thay Thông Tin Qua Chính Chủ \nHỗ Trợ Trả Góp 40% -> 50% - Giao Lưu Bù Trừ",
     "source": "drive",
-    "driveFile": "IMG_6765.WEBP"
+    "driveFile": "IMG_6765.WEBP",
+    "thumb": "assets/thumb/td073.webp"
   },
   {
     "id": 3228437,
@@ -1201,7 +1276,8 @@ window.ACCOUNTS = [
     ],
     "description": "Hỗ Trợ Thay Thông Tin Qua Chính Chủ \nHỗ Trợ Trả Góp 40% -> 50% - Giao Lưu Bù Trừ",
     "source": "drive",
-    "driveFile": "IMG_7321.JPG"
+    "driveFile": "IMG_7321.JPG",
+    "thumb": "assets/thumb/td074.webp"
   },
   {
     "id": 3228430,
@@ -1217,7 +1293,8 @@ window.ACCOUNTS = [
     ],
     "description": "Hỗ Trợ Thay Thông Tin Qua Chính Chủ \nHỗ Trợ Trả Góp 40% -> 50% - Giao Lưu Bù Trừ",
     "source": "drive",
-    "driveFile": "IMG_7672.JPG"
+    "driveFile": "IMG_7672.JPG",
+    "thumb": "assets/thumb/td075.webp"
   },
   {
     "id": 3228415,
@@ -1234,7 +1311,8 @@ window.ACCOUNTS = [
     "description": "[SỬA: Ảnh gửi qua chat (bị nén ≤1024px) • Độ phân giải thấp (720×1024)]\nHỗ Trợ Thay Thông Tin Qua Chính Chủ \nHỗ Trợ Trả Góp 40% -> 50% - Giao Lưu Bù Trừ",
     "source": "upload",
     "needFix": true,
-    "fixReason": "Ảnh gửi qua chat (bị nén ≤1024px) • Độ phân giải thấp (720×1024)"
+    "fixReason": "Ảnh gửi qua chat (bị nén ≤1024px) • Độ phân giải thấp (720×1024)",
+    "thumb": "assets/thumb/td076.webp"
   },
   {
     "id": 3228409,
@@ -1250,7 +1328,8 @@ window.ACCOUNTS = [
     ],
     "description": "Hỗ Trợ Thay Thông Tin Qua Chính Chủ \nHỗ Trợ Trả Góp 40% -> 50% - Giao Lưu Bù Trừ",
     "source": "drive",
-    "driveFile": "IMG_8977.WEBP"
+    "driveFile": "IMG_8977.WEBP",
+    "thumb": "assets/thumb/td077.webp"
   },
   {
     "id": 3228385,
@@ -1266,7 +1345,8 @@ window.ACCOUNTS = [
     ],
     "description": "Hỗ Trợ Thay Thông Tin Qua Chính Chủ \nHỗ Trợ Trả Góp 40% -> 50% - Giao Lưu Bù Trừ",
     "source": "drive",
-    "driveFile": "IMG_1410.WEBP"
+    "driveFile": "IMG_1410.WEBP",
+    "thumb": "assets/thumb/td078.webp"
   },
   {
     "id": 3228373,
@@ -1284,7 +1364,8 @@ window.ACCOUNTS = [
     "source": "drive",
     "driveFile": "IMG_1824.WEBP",
     "needFix": true,
-    "fixReason": "Thiếu giá bán đứt (đang ghi Góp)"
+    "fixReason": "Thiếu giá bán đứt (đang ghi Góp)",
+    "thumb": "assets/thumb/td079.webp"
   },
   {
     "id": 9000001,
@@ -1302,7 +1383,8 @@ window.ACCOUNTS = [
     "source": "drive-extra",
     "driveFile": "IMG_0164.JPG",
     "needFix": true,
-    "fixReason": "Thiếu tên acc • Thiếu giá"
+    "fixReason": "Thiếu tên acc • Thiếu giá",
+    "thumb": "assets/thumb/ex01.webp"
   },
   {
     "id": 9000002,
@@ -1320,7 +1402,8 @@ window.ACCOUNTS = [
     "source": "drive-extra",
     "driveFile": "IMG_0250.WEBP",
     "needFix": true,
-    "fixReason": "Thiếu tên acc • Thiếu giá"
+    "fixReason": "Thiếu tên acc • Thiếu giá",
+    "thumb": "assets/thumb/ex02.webp"
   },
   {
     "id": 9000003,
@@ -1338,7 +1421,8 @@ window.ACCOUNTS = [
     "source": "drive-extra",
     "driveFile": "IMG_1021.JPG",
     "needFix": true,
-    "fixReason": "Thiếu tên acc • Thiếu giá"
+    "fixReason": "Thiếu tên acc • Thiếu giá",
+    "thumb": "assets/thumb/ex03.webp"
   },
   {
     "id": 9000004,
@@ -1356,7 +1440,8 @@ window.ACCOUNTS = [
     "source": "drive-extra",
     "driveFile": "IMG_1496.WEBP",
     "needFix": true,
-    "fixReason": "Thiếu tên acc • Thiếu giá"
+    "fixReason": "Thiếu tên acc • Thiếu giá",
+    "thumb": "assets/thumb/ex04.webp"
   },
   {
     "id": 9000005,
@@ -1374,7 +1459,8 @@ window.ACCOUNTS = [
     "source": "drive-extra",
     "driveFile": "IMG_2129.WEBP",
     "needFix": true,
-    "fixReason": "Thiếu tên acc • Thiếu giá"
+    "fixReason": "Thiếu tên acc • Thiếu giá",
+    "thumb": "assets/thumb/ex05.webp"
   },
   {
     "id": 9000006,
@@ -1392,7 +1478,8 @@ window.ACCOUNTS = [
     "source": "drive-extra",
     "driveFile": "IMG_3135.WEBP",
     "needFix": true,
-    "fixReason": "Thiếu tên acc • Thiếu giá"
+    "fixReason": "Thiếu tên acc • Thiếu giá",
+    "thumb": "assets/thumb/ex06.webp"
   },
   {
     "id": 9000007,
@@ -1410,7 +1497,8 @@ window.ACCOUNTS = [
     "source": "drive-extra",
     "driveFile": "IMG_3855.WEBP",
     "needFix": true,
-    "fixReason": "Thiếu tên acc • Thiếu giá"
+    "fixReason": "Thiếu tên acc • Thiếu giá",
+    "thumb": "assets/thumb/ex07.webp"
   },
   {
     "id": 9000008,
@@ -1428,7 +1516,8 @@ window.ACCOUNTS = [
     "source": "drive-extra",
     "driveFile": "IMG_3857.PNG",
     "needFix": true,
-    "fixReason": "Thiếu tên acc • Thiếu giá • Hơi mờ/mềm (sharp=66)"
+    "fixReason": "Thiếu tên acc • Thiếu giá • Hơi mờ/mềm (sharp=66)",
+    "thumb": "assets/thumb/ex08.webp"
   },
   {
     "id": 9000010,
@@ -1446,7 +1535,8 @@ window.ACCOUNTS = [
     "source": "drive-extra",
     "driveFile": "IMG_5120.WEBP",
     "needFix": true,
-    "fixReason": "Thiếu tên acc • Thiếu giá • Độ phân giải thấp (1288×2802)"
+    "fixReason": "Thiếu tên acc • Thiếu giá • Độ phân giải thấp (1288×2802)",
+    "thumb": "assets/thumb/ex10.webp"
   },
   {
     "id": 9000011,
@@ -1464,7 +1554,8 @@ window.ACCOUNTS = [
     "source": "drive-extra",
     "driveFile": "IMG_6639.WEBP",
     "needFix": true,
-    "fixReason": "Thiếu tên acc • Thiếu giá"
+    "fixReason": "Thiếu tên acc • Thiếu giá",
+    "thumb": "assets/thumb/ex11.webp"
   },
   {
     "id": 9000012,
@@ -1482,7 +1573,8 @@ window.ACCOUNTS = [
     "source": "drive-extra",
     "driveFile": "IMG_6972.WEBP",
     "needFix": true,
-    "fixReason": "Thiếu tên acc • Thiếu giá"
+    "fixReason": "Thiếu tên acc • Thiếu giá",
+    "thumb": "assets/thumb/ex12.webp"
   },
   {
     "id": 9000013,
@@ -1500,7 +1592,8 @@ window.ACCOUNTS = [
     "source": "drive-extra",
     "driveFile": "IMG_7073.WEBP",
     "needFix": true,
-    "fixReason": "Thiếu tên acc • Thiếu giá"
+    "fixReason": "Thiếu tên acc • Thiếu giá",
+    "thumb": "assets/thumb/ex13.webp"
   },
   {
     "id": 9000014,
@@ -1518,7 +1611,8 @@ window.ACCOUNTS = [
     "source": "drive-extra",
     "driveFile": "IMG_7425.WEBP",
     "needFix": true,
-    "fixReason": "Thiếu tên acc • Thiếu giá"
+    "fixReason": "Thiếu tên acc • Thiếu giá",
+    "thumb": "assets/thumb/ex14.webp"
   },
   {
     "id": 9000015,
@@ -1536,7 +1630,8 @@ window.ACCOUNTS = [
     "source": "drive-extra",
     "driveFile": "IMG_7742.JPG",
     "needFix": true,
-    "fixReason": "Thiếu tên acc • Thiếu giá"
+    "fixReason": "Thiếu tên acc • Thiếu giá",
+    "thumb": "assets/thumb/ex15.webp"
   },
   {
     "id": 9000017,
@@ -1554,7 +1649,8 @@ window.ACCOUNTS = [
     "source": "drive-extra",
     "driveFile": "IMG_9486.WEBP",
     "needFix": true,
-    "fixReason": "Thiếu tên acc • Thiếu giá"
+    "fixReason": "Thiếu tên acc • Thiếu giá",
+    "thumb": "assets/thumb/ex17.webp"
   },
   {
     "id": 9000018,
@@ -1572,7 +1668,8 @@ window.ACCOUNTS = [
     "source": "drive-extra",
     "driveFile": "IMG_9594.WEBP",
     "needFix": true,
-    "fixReason": "Thiếu tên acc • Thiếu giá"
+    "fixReason": "Thiếu tên acc • Thiếu giá",
+    "thumb": "assets/thumb/ex18.webp"
   },
   {
     "id": 9000019,
@@ -1590,6 +1687,7 @@ window.ACCOUNTS = [
     "source": "drive-extra",
     "driveFile": "IMG_9900.WEBP",
     "needFix": true,
-    "fixReason": "Thiếu tên acc • Thiếu giá"
+    "fixReason": "Thiếu tên acc • Thiếu giá",
+    "thumb": "assets/thumb/ex19.webp"
   }
 ];

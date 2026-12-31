@@ -4,6 +4,7 @@
   const STORE = "kv";
   const KEY_ACCOUNTS = "accounts_v1";
   const KEY_CONFIG = "config_v1";
+  const SESSION_ADMIN_KEY = "shopduc37_admin_unlocked";
 
   const defaultConfig = { ...(window.SHOP_CONFIG || {}) };
   const defaultAccounts = Array.isArray(window.ACCOUNTS)
@@ -17,17 +18,15 @@
     query: "",
     type: "all",
     sort: "default",
-    admin: false,
+    admin: sessionStorage.getItem(SESSION_ADMIN_KEY) === "1",
     filtered: [],
     idx: -1,
     zoom: 1,
-    tx: 0,
-    ty: 0,
     editingCode: null,
-    selectedDataUrls: []
+    selectedPairs: [] // [{ thumb, image }]
   };
 
-  // IndexedDB helpers (handles large base64 images cleanly on phone & desktop)
+  // IndexedDB helpers
   function openDB() {
     return new Promise((resolve, reject) => {
       const req = indexedDB.open(DB_NAME, DB_VER);
@@ -80,6 +79,14 @@
     } catch {}
   }
 
+  async function sha256Hex(str) {
+    const buf = new TextEncoder().encode(str);
+    const hash = await crypto.subtle.digest("SHA-256", buf);
+    return Array.from(new Uint8Array(hash))
+      .map((b) => b.toString(16).padStart(2, "0"))
+      .join("");
+  }
+
   const $ = (id) => document.getElementById(id);
   const grid = $("catalogGrid");
   const emptyState = $("emptyState");
@@ -87,21 +94,34 @@
   const searchInput = $("searchInput");
   const typeSelect = $("typeSelect");
   const sortSelect = $("sortSelect");
+  const needFixOption = $("needFixOption");
   const adminBar = $("adminBar");
-  const toggleAdminBtn = $("toggleAdminBtn");
+  const lbEditBtn = $("lbEditBtn");
+  const lbHdStatus = $("lbHdStatus");
   const lightbox = $("lightbox");
   const lbImage = $("lbImage");
   const lbImgWrap = $("lbImgWrap");
   const lbStage = $("lbStage");
+  const loginModal = $("loginModal");
   const editModal = $("editModal");
   const settingsModal = $("settingsModal");
   const toast = $("toast");
 
   function syncBranding() {
     $("shopTitle").textContent = config.title || "Danh Sách Acc Kèm Giá , Ae Vào Lựa";
-    document.title = config.title || "Danh mục sản phẩm";
+    document.title = `${config.brandName || "ShopDuc37"} — ${config.title || "Danh Sách Acc"}`;
     const phone = (config.zaloPhone || "").replace(/\D/g, "");
     $("lbZaloBtn").href = phone ? `https://zalo.me/${phone}` : (config.zaloUrl || "#");
+  }
+
+  function syncAdminUI() {
+    adminBar.hidden = !state.admin;
+    lbEditBtn.hidden = !state.admin;
+    needFixOption.hidden = !state.admin;
+    if (!state.admin && state.type === "needfix") {
+      state.type = "all";
+      typeSelect.value = "all";
+    }
   }
 
   function norm(s) {
@@ -141,12 +161,9 @@
   function applyFilters() {
     const q = norm(state.query.trim());
     let list = allAccounts.filter((a) => {
-      // Hide sold accounts from buyers; show them faded in admin mode
       if (!state.admin && a.status === "daban") return false;
       if (state.type === "needfix") {
         if (!a.needFix && !/^sửa\b/i.test((a.name || "").trim())) return false;
-      } else if (state.type === "unnamed") {
-        if ((a.name || "").trim() !== "" && (a.name || "").trim().toUpperCase() !== "SỬA") return false;
       } else if (state.type !== "all" && a.type !== state.type) {
         return false;
       }
@@ -178,10 +195,18 @@
       card.className = `acc-card${acc.status === "daban" ? " is-sold" : ""}`;
       const hasName = (acc.name || "").trim().length > 0;
       const displayName = hasName ? esc(acc.name) : "Chưa ghi thông tin";
+      const thumbSrc = acc.thumb || acc.image;
+      const eager = i < 4;
 
       card.innerHTML = `
         <div class="acc-img-wrap">
-          <img src="${acc.image}" alt="${displayName}" loading="lazy" />
+          <img
+            src="${thumbSrc}"
+            alt="${displayName}"
+            loading="${eager ? "eager" : "lazy"}"
+            decoding="async"
+            ${eager ? 'fetchpriority="high"' : ""}
+          />
           ${state.admin && acc.status === "daban" ? `<span class="acc-sold-tag">ĐÃ BÁN</span>` : ""}
           ${state.admin ? `<button type="button" class="acc-edit-tag" data-edit="${esc(acc.code)}">Sửa</button>` : ""}
         </div>
@@ -193,7 +218,7 @@
 
       card.addEventListener("click", (e) => {
         const editBtn = e.target.closest("[data-edit]");
-        if (editBtn) {
+        if (editBtn && state.admin) {
           e.stopPropagation();
           openEditModal(editBtn.dataset.edit);
           return;
@@ -210,7 +235,9 @@
     grid.appendChild(frag);
   }
 
-  // Lightbox + Crisp Native-Pixel Zoom / Pan (fixes iOS Safari blurry transform-scale texture)
+  // Lightbox + Crisp Native-Pixel Zoom + Instant Thumb -> HD swap
+  let hdLoadToken = 0;
+
   function fitBaseSize() {
     const sw = lbImgWrap.clientWidth || window.innerWidth;
     const sh = lbImgWrap.clientHeight || window.innerHeight;
@@ -258,7 +285,6 @@
     } else if (typeof rx === "number") {
       applyZoom(rx, ry);
     } else {
-      // Keep current scroll center while zooming
       const curW = lbImage.clientWidth || 1;
       const curH = lbImage.clientHeight || 1;
       const cx = (lbImgWrap.scrollLeft + lbImgWrap.clientWidth / 2) / curW;
@@ -267,18 +293,53 @@
     }
   }
 
+  function preloadHD(index) {
+    if (index < 0 || index >= state.filtered.length) return;
+    const url = state.filtered[index]?.image;
+    if (!url) return;
+    const pre = new Image();
+    pre.src = url;
+  }
+
   function renderLB() {
     const acc = state.filtered[state.idx];
     if (!acc) return;
     resetZoom();
+
     $("lbIndex").textContent = `${state.idx + 1} / ${state.filtered.length}`;
-    lbImage.src = acc.image;
     lbImage.alt = acc.name || acc.code;
     $("lbTitle").textContent = (acc.name || "").trim() || `${acc.code} (Chưa ghi tên)`;
     $("lbPrice").innerHTML = formatPriceHtml(acc.strPrice);
     $("lbDesc").textContent = acc.description || config.defaultNote || "";
     $("lbPrevBtn").hidden = state.filtered.length <= 1;
     $("lbNextBtn").hidden = state.filtered.length <= 1;
+
+    // Instant cached thumbnail first, then upgrade seamlessly to 2000px HD
+    const token = ++hdLoadToken;
+    const thumbSrc = acc.thumb || acc.image;
+    const hdSrc = acc.image;
+    lbImage.src = thumbSrc;
+
+    if (hdSrc && hdSrc !== thumbSrc) {
+      lbHdStatus.hidden = false;
+      const hd = new Image();
+      hd.onload = () => {
+        if (token !== hdLoadToken) return;
+        lbImage.src = hdSrc;
+        lbHdStatus.hidden = true;
+        if (state.zoom > 1.02) applyZoom();
+      };
+      hd.onerror = () => {
+        if (token === hdLoadToken) lbHdStatus.hidden = true;
+      };
+      hd.src = hdSrc;
+    } else {
+      lbHdStatus.hidden = true;
+    }
+
+    // Preload adjacent HD images in background
+    preloadHD((state.idx + 1) % state.filtered.length);
+    preloadHD((state.idx - 1 + state.filtered.length) % state.filtered.length);
   }
 
   function openLB(i) {
@@ -288,6 +349,7 @@
     renderLB();
   }
   function closeLB() {
+    hdLoadToken++;
     lightbox.hidden = true;
     document.body.style.overflow = "";
     resetZoom();
@@ -338,30 +400,87 @@
     }
   }, { passive: false });
 
-  // Admin: Upload & Edit
-  function readFileAsOptimizedDataUrl(file) {
+  // Hidden 5-tap trigger on "ShopDuc37" title to open Admin Login
+  let tapCount = 0;
+  let tapTimer = null;
+  function handleBrandTap() {
+    if (state.admin) {
+      adminBar.scrollIntoView({ behavior: "smooth" });
+      return;
+    }
+    tapCount++;
+    clearTimeout(tapTimer);
+    if (tapCount >= 5) {
+      tapCount = 0;
+      $("adminPinInput").value = "";
+      $("loginError").hidden = true;
+      loginModal.hidden = false;
+      setTimeout(() => $("adminPinInput").focus(), 50);
+      return;
+    }
+    tapTimer = setTimeout(() => { tapCount = 0; }, 2200);
+  }
+  $("brandTrigger").addEventListener("click", handleBrandTap);
+
+  $("loginForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const entered = $("adminPinInput").value;
+    const hash = await sha256Hex(entered);
+    const expected = config.adminPinHash || defaultConfig.adminPinHash;
+    if (hash === expected) {
+      state.admin = true;
+      sessionStorage.setItem(SESSION_ADMIN_KEY, "1");
+      loginModal.hidden = true;
+      syncAdminUI();
+      applyFilters();
+      showToast("Đã đăng nhập quản trị viên!");
+    } else {
+      $("loginError").hidden = false;
+      $("adminPinInput").value = "";
+      $("adminPinInput").focus();
+    }
+  });
+
+  function closeLogin() { loginModal.hidden = true; }
+  $("closeLoginBtn").addEventListener("click", closeLogin);
+  $("cancelLoginBtn").addEventListener("click", closeLogin);
+
+  $("logoutAdminBtn").addEventListener("click", () => {
+    state.admin = false;
+    sessionStorage.removeItem(SESSION_ADMIN_KEY);
+    syncAdminUI();
+    applyFilters();
+    showToast("Đã khóa chế độ quản trị.");
+  });
+
+  // Admin: Upload & Edit (generates both fast 720px thumb and 1800px HD)
+  function resizeToDataUrl(img, maxW, quality) {
+    let w = img.width;
+    let h = img.height;
+    if (w > maxW) {
+      h = Math.round(h * (maxW / w));
+      w = maxW;
+    }
+    const canvas = document.createElement("canvas");
+    canvas.width = w;
+    canvas.height = h;
+    canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+    try {
+      return canvas.toDataURL("image/webp", quality);
+    } catch {
+      return canvas.toDataURL("image/jpeg", quality);
+    }
+  }
+
+  function processUploadedFile(file) {
     return new Promise((resolve, reject) => {
       const reader = new FileReader();
       reader.onload = () => {
         const img = new Image();
-        img.onload = () => {
-          const maxW = 1800;
-          let w = img.width;
-          let h = img.height;
-          if (w > maxW) {
-            h = Math.round(h * (maxW / w));
-            w = maxW;
-          }
-          const canvas = document.createElement("canvas");
-          canvas.width = w;
-          canvas.height = h;
-          canvas.getContext("2d").drawImage(img, 0, 0, w, h);
-          try {
-            resolve(canvas.toDataURL("image/webp", 0.86));
-          } catch {
-            resolve(canvas.toDataURL("image/jpeg", 0.86));
-          }
-        };
+        img.onload = () => resolve({
+          thumb: resizeToDataUrl(img, 720, 0.78),
+          image: resizeToDataUrl(img, 1800, 0.86)
+        });
         img.onerror = reject;
         img.src = reader.result;
       };
@@ -380,8 +499,9 @@
   }
 
   function openUploadModal() {
+    if (!state.admin) return;
     state.editingCode = null;
-    state.selectedDataUrls = [];
+    state.selectedPairs = [];
     $("editModalTitle").textContent = "Up ảnh acc mới";
     $("fileLabel").textContent = "Chọn ảnh (có thể chọn nhiều ảnh cùng lúc)";
     $("accFileInput").value = "";
@@ -398,15 +518,16 @@
   }
 
   function openEditModal(code) {
+    if (!state.admin) return;
     const acc = allAccounts.find((a) => a.code === code);
     if (!acc) return;
     state.editingCode = code;
-    state.selectedDataUrls = [];
+    state.selectedPairs = [];
     $("editModalTitle").textContent = `Sửa acc (${code})`;
     $("fileLabel").textContent = "Thay ảnh mới (bỏ qua nếu giữ ảnh cũ)";
     $("accFileInput").value = "";
     $("accFileInput").multiple = false;
-    $("editPreviewImg").src = acc.image;
+    $("editPreviewImg").src = acc.thumb || acc.image;
     $("editPreviewCount").textContent = acc.driveFile ? `File gốc: ${acc.driveFile}` : `Mã: ${acc.code}`;
     $("editPreviewWrap").hidden = false;
     $("accNameInput").value = acc.name || "";
@@ -424,31 +545,30 @@
   function closeEditModal() {
     editModal.hidden = true;
     state.editingCode = null;
-    state.selectedDataUrls = [];
+    state.selectedPairs = [];
   }
 
   $("accFileInput").addEventListener("change", async (e) => {
     const files = Array.from(e.target.files || []);
     if (!files.length) return;
-    showToast(`Đang xử lý ${files.length} ảnh...`);
-    const urls = [];
+    showToast(`Đang tối ưu ${files.length} ảnh...`);
+    const pairs = [];
     for (const f of files) {
-      try {
-        urls.push(await readFileAsOptimizedDataUrl(f));
-      } catch {}
+      try { pairs.push(await processUploadedFile(f)); } catch {}
     }
-    state.selectedDataUrls = urls;
-    if (urls.length) {
-      $("editPreviewImg").src = urls[0];
-      $("editPreviewCount").textContent = urls.length > 1
-        ? `Đã chọn ${urls.length} ảnh — sẽ tạo ${urls.length} acc mới`
-        : "Ảnh sẵn sàng";
+    state.selectedPairs = pairs;
+    if (pairs.length) {
+      $("editPreviewImg").src = pairs[0].thumb;
+      $("editPreviewCount").textContent = pairs.length > 1
+        ? `Đã chọn ${pairs.length} ảnh — sẽ tạo ${pairs.length} acc mới`
+        : "Ảnh sẵn sàng (thumb + HD)";
       $("editPreviewWrap").hidden = false;
     }
   });
 
   $("editForm").addEventListener("submit", async (e) => {
     e.preventDefault();
+    if (!state.admin) return;
     const name = $("accNameInput").value.trim();
     const { price, strPrice } = parseInputPrice($("accPriceInput").value);
     const type = $("accTypeInput").value;
@@ -463,9 +583,10 @@
       acc.type = type;
       acc.status = $("accStatusInput").value;
       acc.description = description;
-      if (state.selectedDataUrls.length) {
-        acc.image = state.selectedDataUrls[0];
-        acc.images = [state.selectedDataUrls[0]];
+      if (state.selectedPairs.length) {
+        acc.thumb = state.selectedPairs[0].thumb;
+        acc.image = state.selectedPairs[0].image;
+        acc.images = [state.selectedPairs[0].image];
       }
       await dbSet(KEY_ACCOUNTS, allAccounts);
       closeEditModal();
@@ -473,13 +594,13 @@
       if (!lightbox.hidden) renderLB();
       showToast("Đã lưu thay đổi!");
     } else {
-      if (!state.selectedDataUrls.length) {
+      if (!state.selectedPairs.length) {
         showToast("Hãy chọn ít nhất 1 ảnh!");
         return;
       }
-      const created = state.selectedDataUrls.map((url) => {
+      state.selectedPairs.forEach((p) => {
         const code = nextCode();
-        const item = {
+        allAccounts.unshift({
           id: Date.now() + Math.floor(Math.random() * 10000),
           code,
           name,
@@ -487,23 +608,22 @@
           strPrice,
           type,
           status: "con",
-          image: url,
-          images: [url],
+          thumb: p.thumb,
+          image: p.image,
+          images: [p.image],
           description,
           source: "upload-local"
-        };
-        allAccounts.unshift(item);
-        return item;
+        });
       });
       await dbSet(KEY_ACCOUNTS, allAccounts);
       closeEditModal();
       applyFilters();
-      showToast(`Đã đăng ${created.length} acc mới!`);
+      showToast(`Đã đăng ${state.selectedPairs.length} acc mới!`);
     }
   });
 
   $("deleteAccBtn").addEventListener("click", async () => {
-    if (!state.editingCode) return;
+    if (!state.admin || !state.editingCode) return;
     if (!confirm(`Xóa acc ${state.editingCode}?`)) return;
     allAccounts = allAccounts.filter((a) => a.code !== state.editingCode);
     await dbSet(KEY_ACCOUNTS, allAccounts);
@@ -515,22 +635,30 @@
 
   // Settings
   function openSettings() {
+    if (!state.admin) return;
     $("cfgTitleInput").value = config.title || "";
     $("cfgPhoneInput").value = config.zaloPhone || "";
+    $("cfgNewPinInput").value = "";
     settingsModal.hidden = false;
   }
 
   $("settingsForm").addEventListener("submit", async (e) => {
     e.preventDefault();
+    if (!state.admin) return;
     config.title = $("cfgTitleInput").value.trim() || defaultConfig.title;
     config.zaloPhone = $("cfgPhoneInput").value.trim();
+    const newPin = $("cfgNewPinInput").value.trim();
+    if (newPin) {
+      config.adminPinHash = await sha256Hex(newPin);
+    }
     await dbSet(KEY_CONFIG, config);
     syncBranding();
     settingsModal.hidden = true;
-    showToast("Đã lưu cài đặt!");
+    showToast(newPin ? "Đã lưu cài đặt & đổi mật khẩu!" : "Đã lưu cài đặt!");
   });
 
   $("exportDataBtn").addEventListener("click", () => {
+    if (!state.admin) return;
     const payload = JSON.stringify({ config, accounts: allAccounts }, null, 2);
     const blob = new Blob([payload], { type: "application/json" });
     const a = document.createElement("a");
@@ -544,7 +672,7 @@
   $("importJsonBtn").addEventListener("click", () => $("importJsonInput").click());
   $("importJsonInput").addEventListener("change", async (e) => {
     const f = e.target.files?.[0];
-    if (!f) return;
+    if (!f || !state.admin) return;
     try {
       const parsed = JSON.parse(await f.text());
       if (parsed.config) config = { ...defaultConfig, ...parsed.config };
@@ -561,6 +689,7 @@
   });
 
   $("resetDefaultDataBtn").addEventListener("click", async () => {
+    if (!state.admin) return;
     if (!confirm("Khôi phục về danh sách gốc? Mọi chỉnh sửa trên trình duyệt này sẽ bị xóa.")) return;
     await dbClear();
     config = { ...defaultConfig };
@@ -577,14 +706,6 @@
     searchPanel.hidden = !searchPanel.hidden;
     if (!searchPanel.hidden) searchInput.focus();
   });
-  function setAdmin(on) {
-    state.admin = on;
-    adminBar.hidden = !on;
-    toggleAdminBtn.classList.toggle("active", on);
-    applyFilters();
-  }
-  toggleAdminBtn.addEventListener("click", () => setAdmin(!state.admin));
-  $("exitAdminBtn").addEventListener("click", () => setAdmin(false));
   $("openUploadBtn").addEventListener("click", openUploadModal);
   $("openSettingsBtn").addEventListener("click", openSettings);
   $("closeEditModalBtn").addEventListener("click", closeEditModal);
@@ -609,7 +730,7 @@
   $("zoomResetBtn").addEventListener("click", resetZoom);
   $("lbEditBtn").addEventListener("click", () => {
     const acc = state.filtered[state.idx];
-    if (acc) openEditModal(acc.code);
+    if (acc && state.admin) openEditModal(acc.code);
   });
   $("copyInfoBtn").addEventListener("click", async () => {
     const acc = state.filtered[state.idx];
@@ -623,8 +744,8 @@
   });
 
   document.addEventListener("keydown", (e) => {
-    if (!editModal.hidden || !settingsModal.hidden) {
-      if (e.key === "Escape") { closeEditModal(); settingsModal.hidden = true; }
+    if (!loginModal.hidden || !editModal.hidden || !settingsModal.hidden) {
+      if (e.key === "Escape") { closeLogin(); closeEditModal(); settingsModal.hidden = true; }
       return;
     }
     if (lightbox.hidden) return;
@@ -633,13 +754,14 @@
     if (e.key === "ArrowRight") stepLB(1);
   });
 
-  // Load persisted data from IndexedDB (if any), then render
+  // Load persisted data from IndexedDB, then render
   (async () => {
     const savedCfg = await dbGet(KEY_CONFIG);
     if (savedCfg) config = { ...defaultConfig, ...savedCfg };
     const savedAcc = await dbGet(KEY_ACCOUNTS);
     if (Array.isArray(savedAcc) && savedAcc.length) allAccounts = savedAcc;
     syncBranding();
+    syncAdminUI();
     applyFilters();
   })();
 })();
