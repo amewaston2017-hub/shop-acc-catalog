@@ -1,5 +1,5 @@
 /**
- * Cấu hình chung của shop & dữ liệu 96 acc (79 acc từ Zalo Catalog + 17 ảnh dư từ Drive sẵn sàng sửa).
+ * Cấu hình chung của shop & dữ liệu 96 acc (26 acc đánh dấu SỬA, 70 acc HD OK).
  */
 window.SHOP_CONFIG = {
   "title": "Danh Sách Acc Kèm Giá , Ae Vào Lựa",
@@ -14,7 +14,7 @@ window.ACCOUNTS = [
   {
     "id": 3380198,
     "code": "TD001",
-    "name": "Tulen Gojo , Hayate Kid , Hayate Tu Di Thánh Đế",
+    "name": "SỬA • Tulen Gojo , Hayate Kid , Hayate Tu Di Thánh Đế",
     "price": 3999999,
     "strPrice": "3.999.999₫",
     "type": "ban",
@@ -23,13 +23,15 @@ window.ACCOUNTS = [
     "images": [
       "assets/hd/td001.webp"
     ],
-    "description": "Hỗ Trợ Thay Thông Tin Chính Chủ\nTrả Góp Từ 50% vào acc",
-    "source": "upload"
+    "description": "[SỬA: Ảnh gửi qua chat (bị nén ≤1024px) • Độ phân giải thấp (892×1024)]\nHỗ Trợ Thay Thông Tin Chính Chủ\nTrả Góp Từ 50% vào acc",
+    "source": "upload",
+    "needFix": true,
+    "fixReason": "Ảnh gửi qua chat (bị nén ≤1024px) • Độ phân giải thấp (892×1024)"
   },
   {
     "id": 3380197,
     "code": "TD002",
-    "name": "Murad Tuyệt Thế Thần Binh , Van Vệ Thần , Hayate Kid , Tv Minh Chung",
+    "name": "SỬA • Murad Tuyệt Thế Thần Binh , Van Vệ Thần , Hayate Kid , Tv Minh Chung",
     "price": 3399999,
     "strPrice": "3.399.999₫",
     "type": "ban",
@@ -38,8 +40,10 @@ window.ACCOUNTS = [
     "images": [
       "assets/hd/td002.webp"
     ],
-    "description": "Hỗ Trợ Thay Thông Tin Chính Chủ\nTrả Góp Từ 50% vào acc",
-    "source": "upload"
+    "description": "[SỬA: Ảnh gửi qua chat (bị nén ≤1024px) • Độ phân giải thấp (731×1024)]\nHỗ Trợ Thay Thông Tin Chính Chủ\nTrả Góp Từ 50% vào acc",
+    "source": "upload",
+    "needFix": true,
+    "fixReason": "Ảnh gửi qua chat (bị nén ≤1024px) • Độ phân giải thấp (731×1024)"
   },
   {
     "id": 3372645,
@@ -156,7 +160,7 @@ window.ACCOUNTS = [
   {
     "id": 3367973,
     "code": "TD010",
-    "name": "Nak Vệ Thần , Nak Levi , Billow Okarun",
+    "name": "SỬA • Nak Vệ Thần , Nak Levi , Billow Okarun",
     "price": 3499999,
     "strPrice": "3.499.999₫",
     "type": "ban",
@@ -165,8 +169,10 @@ window.ACCOUNTS = [
     "images": [
       "assets/acc/acc-10.jpg"
     ],
-    "description": "Hỗ Trợ Thay Thông Tin Chính Chủ\nTrả Góp Từ 50% vào acc",
-    "source": "zalo"
+    "description": "[SỬA: Ảnh Zalo (chưa có Drive) • Độ phân giải thấp (911×1280)]\nHỗ Trợ Thay Thông Tin Chính Chủ\nTrả Góp Từ 50% vào acc",
+    "source": "zalo",
+    "needFix": true,
+    "fixReason": "Ảnh Zalo (chưa có Drive) • Độ phân giải thấp (911×1280)"
   },
   {
     "id": 3367970,
@@ -187,7 +193,7 @@ window.ACCOUNTS = [
   {
     "id": 3367969,
     "code": "TD012",
-    "name": "Billow Thiên Tướng , Paine Ss , Enzo Sát Thần",
+    "name": "SỬA • Billow Thiên Tướng , Paine Ss , Enzo Sát Thần",
     "price": 999999,
     "strPrice": "999.999₫",
     "type": "ban",
@@ -196,8 +202,10 @@ window.ACCOUNTS = [
     "images": [
       "assets/acc/acc-12.jpg"
     ],
-    "description": "Hỗ Trợ Thay Thông Tin Chính Chủ\nTrả Góp Từ 50% vào acc",
-    "source": "zalo"
+    "description": "[SỬA: Ảnh Zalo (chưa có Drive) • Độ phân giải thấp (934×1280)]\nHỗ Trợ Thay Thông Tin Chính Chủ\nTrả Góp Từ 50% vào acc",
+    "source": "zalo",
+    "needFix": true,
+    "fixReason": "Ảnh Zalo (chưa có Drive) • Độ phân giải thấp (934×1280)"
   },
   {
     "id": 3367968,
@@ -250,7 +258,7 @@ window.ACCOUNTS = [
   {
     "id": 3367964,
     "code": "TD016",
-    "name": "Nak Bạch , Dàn Ss 86/71",
+    "name": "SỬA • Nak Bạch , Dàn Ss 86/71",
     "price": 1699999,
     "strPrice": "1.699.999₫",
     "type": "ban",
@@ -259,8 +267,10 @@ window.ACCOUNTS = [
     "images": [
       "assets/hd/td016.webp"
     ],
-    "description": "Hỗ Trợ Thay Thông Tin Chính Chủ\nTrả Góp Từ 50% vào acc",
-    "source": "upload"
+    "description": "[SỬA: Ảnh gửi qua chat (bị nén ≤1024px) • Độ phân giải thấp (708×1024)]\nHỗ Trợ Thay Thông Tin Chính Chủ\nTrả Góp Từ 50% vào acc",
+    "source": "upload",
+    "needFix": true,
+    "fixReason": "Ảnh gửi qua chat (bị nén ≤1024px) • Độ phân giải thấp (708×1024)"
   },
   {
     "id": 3362452,
@@ -313,7 +323,7 @@ window.ACCOUNTS = [
   {
     "id": 3361875,
     "code": "TD020",
-    "name": "Vip 9 , Nak Vệ Thần , hayate Vệ Thần , Nak Bạch Diện , Gần Full Chú Thuật , Van Vệ Thần",
+    "name": "SỬA • Vip 9 , Nak Vệ Thần , hayate Vệ Thần , Nak Bạch Diện , Gần Full Chú Thuật , Van Vệ Thần",
     "price": null,
     "strPrice": "Liên hệ",
     "type": "ban",
@@ -322,9 +332,11 @@ window.ACCOUNTS = [
     "images": [
       "assets/hd/td020.webp"
     ],
-    "description": "Hỗ Trợ Trả Trước 50% Vào Acc\nHỗ Trợ Thay Thông Tin Chính Chủ",
+    "description": "[SỬA: Thiếu giá]\nHỗ Trợ Trả Trước 50% Vào Acc\nHỗ Trợ Thay Thông Tin Chính Chủ",
     "source": "drive",
-    "driveFile": "IMG_1747.WEBP"
+    "driveFile": "IMG_1747.WEBP",
+    "needFix": true,
+    "fixReason": "Thiếu giá"
   },
   {
     "id": 3361873,
@@ -1017,7 +1029,7 @@ window.ACCOUNTS = [
   {
     "id": 3243671,
     "code": "TD064",
-    "name": "iggy anime , Cặp Tell Sss , vio nobara cùng chuyên ad",
+    "name": "SỬA • iggy anime , Cặp Tell Sss , vio nobara cùng chuyên ad",
     "price": 3999999,
     "strPrice": "3.999.999₫",
     "type": "ban",
@@ -1026,8 +1038,10 @@ window.ACCOUNTS = [
     "images": [
       "assets/hd/td064.webp"
     ],
-    "description": "Hỗ Trợ Thay Thông Tin Chính Chủ\nTrả Góp 40% - > 50% vào acc chơi",
-    "source": "upload"
+    "description": "[SỬA: Ảnh gửi qua chat (bị nén ≤1024px) • Độ phân giải thấp (865×1024)]\nHỗ Trợ Thay Thông Tin Chính Chủ\nTrả Góp 40% - > 50% vào acc chơi",
+    "source": "upload",
+    "needFix": true,
+    "fixReason": "Ảnh gửi qua chat (bị nén ≤1024px) • Độ phân giải thấp (865×1024)"
   },
   {
     "id": 3243464,
@@ -1208,7 +1222,7 @@ window.ACCOUNTS = [
   {
     "id": 3228415,
     "code": "TD076",
-    "name": "Cặp Haya tudi + kid , Aya Công Chúa , Mu Thiên Luân",
+    "name": "SỬA • Cặp Haya tudi + kid , Aya Công Chúa , Mu Thiên Luân",
     "price": 5300000,
     "strPrice": "5.300.000₫",
     "type": "ban",
@@ -1217,8 +1231,10 @@ window.ACCOUNTS = [
     "images": [
       "assets/hd/td076.webp"
     ],
-    "description": "Hỗ Trợ Thay Thông Tin Qua Chính Chủ \nHỗ Trợ Trả Góp 40% -> 50% - Giao Lưu Bù Trừ",
-    "source": "upload"
+    "description": "[SỬA: Ảnh gửi qua chat (bị nén ≤1024px) • Độ phân giải thấp (720×1024)]\nHỗ Trợ Thay Thông Tin Qua Chính Chủ \nHỗ Trợ Trả Góp 40% -> 50% - Giao Lưu Bù Trừ",
+    "source": "upload",
+    "needFix": true,
+    "fixReason": "Ảnh gửi qua chat (bị nén ≤1024px) • Độ phân giải thấp (720×1024)"
   },
   {
     "id": 3228409,
@@ -1255,7 +1271,7 @@ window.ACCOUNTS = [
   {
     "id": 3228373,
     "code": "TD079",
-    "name": "Full Hayate Dàn Skin",
+    "name": "SỬA • Full Hayate Dàn Skin",
     "price": null,
     "strPrice": "Góp Trước 4m",
     "type": "gop",
@@ -1264,14 +1280,16 @@ window.ACCOUNTS = [
     "images": [
       "assets/hd/td079.webp"
     ],
-    "description": "Hỗ Trợ Thay Thông Tin Qua Chính Chủ \nHỗ Trợ Trả Góp 40% -> 50% - Giao Lưu Bù Trừ",
+    "description": "[SỬA: Thiếu giá bán đứt (đang ghi Góp)]\nHỗ Trợ Thay Thông Tin Qua Chính Chủ \nHỗ Trợ Trả Góp 40% -> 50% - Giao Lưu Bù Trừ",
     "source": "drive",
-    "driveFile": "IMG_1824.WEBP"
+    "driveFile": "IMG_1824.WEBP",
+    "needFix": true,
+    "fixReason": "Thiếu giá bán đứt (đang ghi Góp)"
   },
   {
     "id": 9000001,
     "code": "EX01",
-    "name": "",
+    "name": "SỬA",
     "price": null,
     "strPrice": "Liên hệ",
     "type": "ban",
@@ -1280,14 +1298,16 @@ window.ACCOUNTS = [
     "images": [
       "assets/hd/extra-1.webp"
     ],
-    "description": "",
+    "description": "[SỬA: Thiếu tên acc • Thiếu giá]",
     "source": "drive-extra",
-    "driveFile": "IMG_0164.JPG"
+    "driveFile": "IMG_0164.JPG",
+    "needFix": true,
+    "fixReason": "Thiếu tên acc • Thiếu giá"
   },
   {
     "id": 9000002,
     "code": "EX02",
-    "name": "",
+    "name": "SỬA",
     "price": null,
     "strPrice": "Liên hệ",
     "type": "ban",
@@ -1296,14 +1316,16 @@ window.ACCOUNTS = [
     "images": [
       "assets/hd/extra-2.webp"
     ],
-    "description": "",
+    "description": "[SỬA: Thiếu tên acc • Thiếu giá]",
     "source": "drive-extra",
-    "driveFile": "IMG_0250.WEBP"
+    "driveFile": "IMG_0250.WEBP",
+    "needFix": true,
+    "fixReason": "Thiếu tên acc • Thiếu giá"
   },
   {
     "id": 9000003,
     "code": "EX03",
-    "name": "",
+    "name": "SỬA",
     "price": null,
     "strPrice": "Liên hệ",
     "type": "ban",
@@ -1312,14 +1334,16 @@ window.ACCOUNTS = [
     "images": [
       "assets/hd/extra-3.webp"
     ],
-    "description": "",
+    "description": "[SỬA: Thiếu tên acc • Thiếu giá]",
     "source": "drive-extra",
-    "driveFile": "IMG_1021.JPG"
+    "driveFile": "IMG_1021.JPG",
+    "needFix": true,
+    "fixReason": "Thiếu tên acc • Thiếu giá"
   },
   {
     "id": 9000004,
     "code": "EX04",
-    "name": "",
+    "name": "SỬA",
     "price": null,
     "strPrice": "Liên hệ",
     "type": "ban",
@@ -1328,14 +1352,16 @@ window.ACCOUNTS = [
     "images": [
       "assets/hd/extra-4.webp"
     ],
-    "description": "",
+    "description": "[SỬA: Thiếu tên acc • Thiếu giá]",
     "source": "drive-extra",
-    "driveFile": "IMG_1496.WEBP"
+    "driveFile": "IMG_1496.WEBP",
+    "needFix": true,
+    "fixReason": "Thiếu tên acc • Thiếu giá"
   },
   {
     "id": 9000005,
     "code": "EX05",
-    "name": "",
+    "name": "SỬA",
     "price": null,
     "strPrice": "Liên hệ",
     "type": "ban",
@@ -1344,14 +1370,16 @@ window.ACCOUNTS = [
     "images": [
       "assets/hd/extra-5.webp"
     ],
-    "description": "",
+    "description": "[SỬA: Thiếu tên acc • Thiếu giá]",
     "source": "drive-extra",
-    "driveFile": "IMG_2129.WEBP"
+    "driveFile": "IMG_2129.WEBP",
+    "needFix": true,
+    "fixReason": "Thiếu tên acc • Thiếu giá"
   },
   {
     "id": 9000006,
     "code": "EX06",
-    "name": "",
+    "name": "SỬA",
     "price": null,
     "strPrice": "Liên hệ",
     "type": "ban",
@@ -1360,14 +1388,16 @@ window.ACCOUNTS = [
     "images": [
       "assets/hd/extra-6.webp"
     ],
-    "description": "",
+    "description": "[SỬA: Thiếu tên acc • Thiếu giá]",
     "source": "drive-extra",
-    "driveFile": "IMG_3135.WEBP"
+    "driveFile": "IMG_3135.WEBP",
+    "needFix": true,
+    "fixReason": "Thiếu tên acc • Thiếu giá"
   },
   {
     "id": 9000007,
     "code": "EX07",
-    "name": "",
+    "name": "SỬA",
     "price": null,
     "strPrice": "Liên hệ",
     "type": "ban",
@@ -1376,14 +1406,16 @@ window.ACCOUNTS = [
     "images": [
       "assets/hd/extra-7.webp"
     ],
-    "description": "",
+    "description": "[SỬA: Thiếu tên acc • Thiếu giá]",
     "source": "drive-extra",
-    "driveFile": "IMG_3855.WEBP"
+    "driveFile": "IMG_3855.WEBP",
+    "needFix": true,
+    "fixReason": "Thiếu tên acc • Thiếu giá"
   },
   {
     "id": 9000008,
     "code": "EX08",
-    "name": "",
+    "name": "SỬA",
     "price": null,
     "strPrice": "Liên hệ",
     "type": "ban",
@@ -1392,14 +1424,16 @@ window.ACCOUNTS = [
     "images": [
       "assets/hd/extra-8.webp"
     ],
-    "description": "",
+    "description": "[SỬA: Thiếu tên acc • Thiếu giá • Hơi mờ/mềm (sharp=66)]",
     "source": "drive-extra",
-    "driveFile": "IMG_3857.PNG"
+    "driveFile": "IMG_3857.PNG",
+    "needFix": true,
+    "fixReason": "Thiếu tên acc • Thiếu giá • Hơi mờ/mềm (sharp=66)"
   },
   {
     "id": 9000010,
     "code": "EX10",
-    "name": "",
+    "name": "SỬA",
     "price": null,
     "strPrice": "Liên hệ",
     "type": "ban",
@@ -1408,14 +1442,16 @@ window.ACCOUNTS = [
     "images": [
       "assets/hd/extra-10.webp"
     ],
-    "description": "",
+    "description": "[SỬA: Thiếu tên acc • Thiếu giá • Độ phân giải thấp (1288×2802)]",
     "source": "drive-extra",
-    "driveFile": "IMG_5120.WEBP"
+    "driveFile": "IMG_5120.WEBP",
+    "needFix": true,
+    "fixReason": "Thiếu tên acc • Thiếu giá • Độ phân giải thấp (1288×2802)"
   },
   {
     "id": 9000011,
     "code": "EX11",
-    "name": "",
+    "name": "SỬA",
     "price": null,
     "strPrice": "Liên hệ",
     "type": "ban",
@@ -1424,14 +1460,16 @@ window.ACCOUNTS = [
     "images": [
       "assets/hd/extra-11.webp"
     ],
-    "description": "",
+    "description": "[SỬA: Thiếu tên acc • Thiếu giá]",
     "source": "drive-extra",
-    "driveFile": "IMG_6639.WEBP"
+    "driveFile": "IMG_6639.WEBP",
+    "needFix": true,
+    "fixReason": "Thiếu tên acc • Thiếu giá"
   },
   {
     "id": 9000012,
     "code": "EX12",
-    "name": "",
+    "name": "SỬA",
     "price": null,
     "strPrice": "Liên hệ",
     "type": "ban",
@@ -1440,14 +1478,16 @@ window.ACCOUNTS = [
     "images": [
       "assets/hd/extra-12.webp"
     ],
-    "description": "",
+    "description": "[SỬA: Thiếu tên acc • Thiếu giá]",
     "source": "drive-extra",
-    "driveFile": "IMG_6972.WEBP"
+    "driveFile": "IMG_6972.WEBP",
+    "needFix": true,
+    "fixReason": "Thiếu tên acc • Thiếu giá"
   },
   {
     "id": 9000013,
     "code": "EX13",
-    "name": "",
+    "name": "SỬA",
     "price": null,
     "strPrice": "Liên hệ",
     "type": "ban",
@@ -1456,14 +1496,16 @@ window.ACCOUNTS = [
     "images": [
       "assets/hd/extra-13.webp"
     ],
-    "description": "",
+    "description": "[SỬA: Thiếu tên acc • Thiếu giá]",
     "source": "drive-extra",
-    "driveFile": "IMG_7073.WEBP"
+    "driveFile": "IMG_7073.WEBP",
+    "needFix": true,
+    "fixReason": "Thiếu tên acc • Thiếu giá"
   },
   {
     "id": 9000014,
     "code": "EX14",
-    "name": "",
+    "name": "SỬA",
     "price": null,
     "strPrice": "Liên hệ",
     "type": "ban",
@@ -1472,14 +1514,16 @@ window.ACCOUNTS = [
     "images": [
       "assets/hd/extra-14.webp"
     ],
-    "description": "",
+    "description": "[SỬA: Thiếu tên acc • Thiếu giá]",
     "source": "drive-extra",
-    "driveFile": "IMG_7425.WEBP"
+    "driveFile": "IMG_7425.WEBP",
+    "needFix": true,
+    "fixReason": "Thiếu tên acc • Thiếu giá"
   },
   {
     "id": 9000015,
     "code": "EX15",
-    "name": "",
+    "name": "SỬA",
     "price": null,
     "strPrice": "Liên hệ",
     "type": "ban",
@@ -1488,14 +1532,16 @@ window.ACCOUNTS = [
     "images": [
       "assets/hd/extra-15.webp"
     ],
-    "description": "",
+    "description": "[SỬA: Thiếu tên acc • Thiếu giá]",
     "source": "drive-extra",
-    "driveFile": "IMG_7742.JPG"
+    "driveFile": "IMG_7742.JPG",
+    "needFix": true,
+    "fixReason": "Thiếu tên acc • Thiếu giá"
   },
   {
     "id": 9000017,
     "code": "EX17",
-    "name": "",
+    "name": "SỬA",
     "price": null,
     "strPrice": "Liên hệ",
     "type": "ban",
@@ -1504,14 +1550,16 @@ window.ACCOUNTS = [
     "images": [
       "assets/hd/extra-17.webp"
     ],
-    "description": "",
+    "description": "[SỬA: Thiếu tên acc • Thiếu giá]",
     "source": "drive-extra",
-    "driveFile": "IMG_9486.WEBP"
+    "driveFile": "IMG_9486.WEBP",
+    "needFix": true,
+    "fixReason": "Thiếu tên acc • Thiếu giá"
   },
   {
     "id": 9000018,
     "code": "EX18",
-    "name": "",
+    "name": "SỬA",
     "price": null,
     "strPrice": "Liên hệ",
     "type": "ban",
@@ -1520,14 +1568,16 @@ window.ACCOUNTS = [
     "images": [
       "assets/hd/extra-18.webp"
     ],
-    "description": "",
+    "description": "[SỬA: Thiếu tên acc • Thiếu giá]",
     "source": "drive-extra",
-    "driveFile": "IMG_9594.WEBP"
+    "driveFile": "IMG_9594.WEBP",
+    "needFix": true,
+    "fixReason": "Thiếu tên acc • Thiếu giá"
   },
   {
     "id": 9000019,
     "code": "EX19",
-    "name": "",
+    "name": "SỬA",
     "price": null,
     "strPrice": "Liên hệ",
     "type": "ban",
@@ -1536,8 +1586,10 @@ window.ACCOUNTS = [
     "images": [
       "assets/hd/extra-19.webp"
     ],
-    "description": "",
+    "description": "[SỬA: Thiếu tên acc • Thiếu giá]",
     "source": "drive-extra",
-    "driveFile": "IMG_9900.WEBP"
+    "driveFile": "IMG_9900.WEBP",
+    "needFix": true,
+    "fixReason": "Thiếu tên acc • Thiếu giá"
   }
 ];
