@@ -208,17 +208,61 @@
     grid.appendChild(frag);
   }
 
-  // Lightbox + Zoom / Pan
-  function applyZoom() {
-    lbImage.style.transform = `translate(${state.tx}px, ${state.ty}px) scale(${state.zoom})`;
-    $("zoomResetBtn").textContent = `${Math.round(state.zoom * 100)}%`;
-    lbImgWrap.classList.toggle("is-zoomed", state.zoom > 1.02);
+  // Lightbox + Crisp Native-Pixel Zoom / Pan (fixes iOS Safari blurry transform-scale texture)
+  function fitBaseSize() {
+    const sw = lbImgWrap.clientWidth || window.innerWidth;
+    const sh = lbImgWrap.clientHeight || window.innerHeight;
+    const nw = lbImage.naturalWidth || sw;
+    const nh = lbImage.naturalHeight || sh;
+    const ratio = Math.min(sw / nw, sh / nh);
+    return { w: Math.max(1, nw * ratio), h: Math.max(1, nh * ratio) };
   }
-  function resetZoom() { state.zoom = 1; state.tx = 0; state.ty = 0; applyZoom(); }
-  function setZoom(z) {
+
+  function applyZoom(centerXRatio, centerYRatio) {
+    const pct = Math.round(state.zoom * 100);
+    $("zoomResetBtn").textContent = `${pct}%`;
+    const isZoomed = state.zoom > 1.02;
+    lbImgWrap.classList.toggle("is-zoomed", isZoomed);
+
+    if (!isZoomed) {
+      lbImage.style.width = "";
+      lbImage.style.height = "";
+      lbImgWrap.scrollLeft = 0;
+      lbImgWrap.scrollTop = 0;
+      return;
+    }
+
+    const base = fitBaseSize();
+    const targetW = Math.round(base.w * state.zoom);
+    const targetH = Math.round(base.h * state.zoom);
+    lbImage.style.width = `${targetW}px`;
+    lbImage.style.height = `${targetH}px`;
+
+    const rx = typeof centerXRatio === "number" ? centerXRatio : 0.5;
+    const ry = typeof centerYRatio === "number" ? centerYRatio : 0.5;
+    requestAnimationFrame(() => {
+      lbImgWrap.scrollLeft = Math.max(0, targetW * rx - lbImgWrap.clientWidth / 2);
+      lbImgWrap.scrollTop = Math.max(0, targetH * ry - lbImgWrap.clientHeight / 2);
+    });
+  }
+
+  function resetZoom() { state.zoom = 1; applyZoom(); }
+  function setZoom(z, rx, ry) {
+    const prev = state.zoom;
     state.zoom = Math.max(1, Math.min(4, z));
-    if (state.zoom === 1) { state.tx = 0; state.ty = 0; }
-    applyZoom();
+    if (state.zoom === prev && state.zoom !== 1) return;
+    if (state.zoom === 1) {
+      applyZoom();
+    } else if (typeof rx === "number") {
+      applyZoom(rx, ry);
+    } else {
+      // Keep current scroll center while zooming
+      const curW = lbImage.clientWidth || 1;
+      const curH = lbImage.clientHeight || 1;
+      const cx = (lbImgWrap.scrollLeft + lbImgWrap.clientWidth / 2) / curW;
+      const cy = (lbImgWrap.scrollTop + lbImgWrap.clientHeight / 2) / curH;
+      applyZoom(prev <= 1.02 ? 0.5 : cx, prev <= 1.02 ? 0.5 : cy);
+    }
   }
 
   function renderLB() {
@@ -252,39 +296,43 @@
     renderLB();
   }
 
-  let dragging = false, sx = 0, sy = 0, ox = 0, oy = 0, lastTap = 0, pDist = 0, pZoom = 1;
+  let lastTap = 0, pDist = 0, pZoom = 1, pCx = 0.5, pCy = 0.5;
   lbImgWrap.addEventListener("pointerdown", (e) => {
     const now = Date.now();
-    if (now - lastTap < 280) { state.zoom > 1.02 ? resetZoom() : setZoom(2.4); lastTap = 0; return; }
-    lastTap = now;
-    if (state.zoom <= 1.02) return;
-    dragging = true; sx = e.clientX; sy = e.clientY; ox = state.tx; oy = state.ty;
-    lbImgWrap.setPointerCapture(e.pointerId);
+    if (now - lastTap < 280) {
+      const rect = lbImage.getBoundingClientRect();
+      const rx = rect.width ? (e.clientX - rect.left) / rect.width : 0.5;
+      const ry = rect.height ? (e.clientY - rect.top) / rect.height : 0.5;
+      state.zoom > 1.02 ? resetZoom() : setZoom(2.5, rx, ry);
+      lastTap = 0;
+    } else {
+      lastTap = now;
+    }
   });
-  lbImgWrap.addEventListener("pointermove", (e) => {
-    if (!dragging) return;
-    state.tx = ox + (e.clientX - sx);
-    state.ty = oy + (e.clientY - sy);
-    applyZoom();
-  });
-  lbImgWrap.addEventListener("pointerup", () => { dragging = false; });
-  lbImgWrap.addEventListener("pointercancel", () => { dragging = false; });
   lbStage.addEventListener("wheel", (e) => {
     if (lightbox.hidden) return;
     e.preventDefault();
-    setZoom(state.zoom + (e.deltaY < 0 ? 0.35 : -0.35));
+    const rect = lbImage.getBoundingClientRect();
+    const rx = rect.width ? (e.clientX - rect.left) / rect.width : 0.5;
+    const ry = rect.height ? (e.clientY - rect.top) / rect.height : 0.5;
+    setZoom(state.zoom + (e.deltaY < 0 ? 0.35 : -0.35), rx, ry);
   }, { passive: false });
   lbStage.addEventListener("touchstart", (e) => {
     if (e.touches.length === 2) {
       pDist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
       pZoom = state.zoom;
+      const midX = (e.touches[0].clientX + e.touches[1].clientX) / 2;
+      const midY = (e.touches[0].clientY + e.touches[1].clientY) / 2;
+      const rect = lbImage.getBoundingClientRect();
+      pCx = rect.width ? (midX - rect.left) / rect.width : 0.5;
+      pCy = rect.height ? (midY - rect.top) / rect.height : 0.5;
     }
   }, { passive: true });
   lbStage.addEventListener("touchmove", (e) => {
     if (e.touches.length === 2 && pDist > 0) {
       e.preventDefault();
       const d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
-      setZoom(pZoom * (d / pDist));
+      setZoom(pZoom * (d / pDist), pCx, pCy);
     }
   }, { passive: false });
 
